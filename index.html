@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doruk OS 2.0 — Ubuntu tabanlı, ücretsiz masaüstü işletim sistemi</title>
+<meta name="description" content="Doruk OS 2.0: Ubuntu 24.04.4 LTS tabanlı, GNOME masaüstlü, ücretsiz işletim sistemi. Kendi derin katman servisleri, Doruk Mağaza (Flathub + Snap), 102 doğrulanmış tema. Hibrit BIOS + UEFI kurulum.">
+<meta name="theme-color" content="#080a0f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://muhammetodosks.github.io/doruk-os-site/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Doruk OS">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Doruk OS 2.0 — zirvede bir masaüstü">
+<meta property="og:description" content="Ubuntu 24.04.4 LTS tabanlı, ücretsiz. dorukd / memflowd / doruk-powerd derin katmanı, Doruk Mağaza, 102 doğrulanmış tema. Hibrit BIOS + UEFI.">
+<meta property="og:url" content="https://muhammetodosks.github.io/doruk-os-site/">
+<meta property="og:image" content="https://muhammetodosks.github.io/doruk-os-site/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Doruk OS 2.0 — altın zirve işareti ve sürüm bilgisi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Doruk OS 2.0 — zirvede bir masaüstü">
+<meta name="twitter:description" content="Ubuntu 24.04.4 LTS tabanlı, ücretsiz masaüstü işletim sistemi. Kendi derin katman servisleri, tek mağazada Flathub + Snap.">
+<meta name="twitter:image" content="https://muhammetodosks.github.io/doruk-os-site/assets/og-cover.png">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">İçeriğe geç</a>
+
+<header class="nav" id="siteNav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="Doruk OS ana sayfa">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 4.5 29.5 27.5H2.5L16 4.5Z" stroke="#D9A441" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M16 13.5 23.2 26.4H8.8L16 13.5Z" fill="#D9A441" fill-opacity=".85"/>
+        <path d="M3.5 27.5h25" stroke="#F0C674" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <span>Doruk OS</span>
+      <span class="brand__sub" aria-hidden="true">2.0</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menüyü aç">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+
+    <ul class="nav__links" id="navLinks">
+      <li><a href="#ozellikler">Özellikler</a></li>
+      <li><a href="#ekranlar">Ekranlar</a></li>
+      <li><a href="#indir">İndir</a></li>
+      <li><a href="wiki.html">Wiki</a></li>
+      <li><a href="#sss">SSS</a></li>
+      <li class="nav__cta"><a class="btn btn--gold btn--sm" href="#indir" data-download>İndir</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero__aurora" aria-hidden="true"></div>
+    <div class="hero__grid" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <div class="hero__inner">
+        <p class="eyebrow">Ubuntu 24.04.4 LTS tabanlı · sürüm 2.0</p>
+
+        <h1 id="heroTitle">
+          <span class="line">Doruk OS 2.0</span>
+          <span class="line gold-text">zirvede bir masaüstü.</span>
+        </h1>
+
+        <p class="hero__sub">
+          Ücretsiz, Türkçe, GNOME masaüstlü bir işletim sistemi. Ubuntu'nun oturmuş tabanını
+          alıyoruz; üstüne kendi derin katman servislerimizi, tek mağazada iki uygulama kaynağını
+          ve doğrulanmış bir tema kataloğunu koyuyoruz. Tanıdık görünüm, daha derin altyapı.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--gold" href="#indir" data-download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            İndir — 6,73 GB
+          </a>
+          <a class="btn btn--ghost" href="wiki.html">Wiki ve sürüm notları</a>
+
+          <span class="counter-badge" title="İndirme sayacı">
+            <span class="counter-badge__pulse" aria-hidden="true"></span>
+            <span class="counter-badge__num" id="downloadCount" data-count>5.000+</span>
+            <span class="counter-badge__label">indirme</span>
+          </span>
+        </div>
+
+        <ul class="hero__meta">
+          <li><span class="dot" aria-hidden="true"></span><strong>Hibrit</strong> BIOS + UEFI</li>
+          <li><span class="dot" aria-hidden="true"></span><strong>GNOME</strong> 46 · stok Yaru</li>
+          <li><span class="dot" aria-hidden="true"></span><strong>x86_64</strong> · Türkçe</li>
+          <li><span class="dot" aria-hidden="true"></span>Tam disk kurulumu test edildi</li>
+        </ul>
+      </div>
+    </div>
+
+    <svg class="hero__ridge" viewBox="0 0 1440 190" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 190V148l132-38 118 30 126-58 104 34 122-62 150 70 96-26 132 46 108-30 152 52v24Z" fill="#0c1017"/>
+      <path d="M0 190v-24l144-24 122 18 140-40 130 30 128-34 150 44 110-18 140 28 116-22 160 38v4Z" fill="#0a0d13"/>
+    </svg>
+  </section>
+
+  <!-- ============================ ÖZELLİKLER ============================ -->
+  <section class="section" id="ozellikler" aria-labelledby="ozellikTitle">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Ne değişiyor</p>
+        <h2 id="ozellikTitle">Görünüm tanıdık, altyapı bizden.</h2>
+        <p class="lead">
+          Masaüstünü yeniden tasarlamadık. Ubuntu'nun stok GNOME deneyimini koruyup
+          altındaki katmanı, marka metinlerini ve uygulama erişimini kendimize göre kurduk.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="card card--wide" data-reveal>
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/></svg>
+          </div>
+          <h3>Marka, açılıştan masaüstüne</h3>
+          <p>
+            GRUB menüsünde “Doruk OS 2.0 — Dene veya Kur”, <code>/etc/issue</code> ve
+            <code>os-release</code> içinde Doruk adı, canlı oturumda kendi karşılayıcımız.
+            GDM logosu ve Hakkında ekranı da bizim. Duvar kâğıdı bilinçli olarak stok.
+          </p>
+          <ul class="card__tags">
+            <li>GRUB</li><li>os-release</li><li>karşılayıcı</li><li>TR dil + klavye</li>
+          </ul>
+        </article>
+
+        <article class="card card--wide" data-reveal>
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 4.5v9L12 20l-8-4.5v-9L12 2Z"/><path d="m4 6.5 8 4.5 8-4.5M12 11v9"/></svg>
+          </div>
+          <h3>Derin katman: dorukd, memflowd, doruk-powerd</h3>
+          <p>
+            Üç servis, kullanıcıya görünmeyen işi yapar: sistem durumu ve politika denetimi,
+            bellek akışı ile zram yönetimi, güç/ısı profilleri. cgroup v2 dilimleriyle
+            ön plandaki uygulama arkadaki işlerden önce gelir.
+          </p>
+          <ul class="card__tags">
+            <li>cgroup v2</li><li>zram</li><li>80/90/85 °C eşik</li><li>AppArmor</li>
+          </ul>
+        </article>
+
+        <article class="card card--third" data-reveal>
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h2m6 0h2M11 12h2"/></svg>
+          </div>
+          <h3>MEMFLOW bellek akışı</h3>
+          <p>
+            memflowd, zram ile birlikte boşta bellek tüketimini 1,2 GB'ın altında tutmayı
+            hedefler. Tarayıcı açıkken bile takas dosyasına düşmeden çalışmak için
+            önceliklendirme yapar.
+          </p>
+        </article>
+
+        <article class="card card--third" data-reveal>
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l-1.2 11.2a1 1 0 0 1-1 .8H6.2a1 1 0 0 1-1-.8L4 8Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>
+          </div>
+          <h3>Doruk Mağaza</h3>
+          <p>
+            Tek arayüzde iki kaynak: <strong>Flathub</strong> ve <strong>Snap</strong>.
+            Arama, kategori ve kurulu listesi; kur/kaldır ilerlemesi. Ayrıcalıklı işler
+            polkit onayıyla yürür.
+          </p>
+        </article>
+
+        <article class="card card--third" data-reveal>
+          <div class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/></svg>
+          </div>
+          <h3>102 doğrulanmış tema</h3>
+          <p>
+            23 GTK, 41 ikon, 8 imleç, 30 duvar kâğıdı paketi — hepsi noble arşivinde
+            doğrulandı. Kendi temanızı <code>.dtheme</code>, zip veya tar olarak içe aktarın.
+          </p>
+        </article>
+      </div>
+
+      <div class="services" data-reveal>
+        <div class="services__item">
+          <div class="services__name">dorukd</div>
+          <div class="services__desc">Sistem durumu, sıcaklık ve politika denetimi. AppArmor profiliyle sınırlı.</div>
+        </div>
+        <div class="services__item">
+          <div class="services__name">memflowd</div>
+          <div class="services__desc">Bellek akışı ve zram yönetimi; boşta hedef 1,2 GB altı.</div>
+        </div>
+        <div class="services__item">
+          <div class="services__name">doruk-powerd</div>
+          <div class="services__desc">Güç/ısı profilleri, histerezisli eşikler. Süreç öldürmez.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ GALERİ ============================ -->
+  <section class="section" id="ekranlar" aria-labelledby="ekranTitle">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Ekran görüntüleri</p>
+        <h2 id="ekranTitle">Gerçek masaüstü, gerçek imaj.</h2>
+        <p class="lead">
+          Hepsi kurulu sistemden alınmış kareler olacak — çizim veya temsilî görsel yok.
+          Dosyalar hazır olduğunda bu bölüm kendiliğinden dolar.
+        </p>
+      </div>
+
+      <div class="gallery" id="gallery" data-reveal>
+        <div class="shot shot--soon" data-slot="01-desktop.png">
+          <div class="soon__icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg>
+          </div>
+          <strong>GNOME masaüstü</strong>
+          <span>01-desktop.png · yakında</span>
+          <span class="shimmer" aria-hidden="true"></span>
+        </div>
+
+        <div class="shot shot--soon" data-slot="02-menu.png">
+          <strong>Uygulama menüsü</strong>
+          <span>02-menu.png · yakında</span>
+        </div>
+
+        <div class="shot shot--soon" data-slot="03-magaza.png">
+          <strong>Doruk Mağaza</strong>
+          <span>03-magaza.png · yakında</span>
+        </div>
+
+        <div class="shot shot--soon" data-slot="04-tema.png">
+          <strong>Tema kataloğu</strong>
+          <span>04-tema.png · yakında</span>
+        </div>
+
+        <div class="shot shot--soon" data-slot="05-kurulum.png">
+          <strong>Kurulum ekranı</strong>
+          <span>05-kurulum.png · yakında</span>
+        </div>
+      </div>
+
+      <p class="lead" id="galleryNote" style="font-size:.83rem;color:var(--text-faint);margin-top:16px" data-reveal>
+        Ekran görüntüleri hazırlanıyor. Dosyalar screenshots/ klasörüne eklendiğinde burada otomatik görünür.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================ İNDİRME ============================ -->
+  <section class="section" id="indir" aria-labelledby="indirTitle">
+    <div class="wrap">
+      <div class="download" data-reveal>
+        <div>
+          <p class="eyebrow">İndir</p>
+          <h2 id="indirTitle">Doruk OS 2.0</h2>
+          <p class="lead" style="max-width:46ch">
+            Tek dosya, tek imaj. USB'ye yazıp hem BIOS hem UEFI sistemlerde açabilirsiniz.
+            Kurulum öncesi özeti doğrulamanızı öneririz.
+          </p>
+
+          <ul class="specs">
+            <li><span class="k">Dosya</span><span class="v">doruk-os-2.0-amd64.iso</span></li>
+            <li><span class="k">Boyut</span><span class="v">6.731.569.152 bayt · 6,27 GiB</span></li>
+            <li><span class="k">Sürüm</span><span class="v">2.0</span></li>
+            <li><span class="k">Mimari</span><span class="v">x86_64</span></li>
+            <li><span class="k">Taban</span><span class="v">Ubuntu 24.04.4 LTS</span></li>
+            <li><span class="k">Önyükleme</span><span class="v">Hibrit BIOS + UEFI</span></li>
+          </ul>
+
+          <div class="download__actions">
+            <a class="btn btn--gold" href="#indir" data-download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              ISO'yu indir
+            </a>
+            <a class="btn btn--ghost" href="wiki.html#/kayit/kurulum">Kurulum rehberi</a>
+            <button class="btn btn--ghost" type="button" data-copy="#shaValue">sha256 kopyala</button>
+          </div>
+
+          <div class="boot-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <div>
+              Hibrit imaj: aynı ISO hem BIOS hem UEFI ile açılır. Secure Boot açıksa imzasız
+              çekirdek uyarısı çıkabilir; kurulum için kapatın. Ventoy ile yazmak en hızlı yol.
+            </div>
+          </div>
+
+          <div class="counter-line">
+            <span class="counter-badge">
+              <span class="counter-badge__pulse" aria-hidden="true"></span>
+              <span class="counter-badge__num" data-count>5.000+</span>
+              <span class="counter-badge__label">indirme</span>
+            </span>
+            <span>Sayaç, “İndir” tıklamalarını sayar. Kurulum sonrası hiçbir veri toplanmaz.</span>
+          </div>
+        </div>
+
+        <div class="hash-box">
+          <div class="hash-box__head">
+            <span>sha256</span>
+            <button class="icon-btn" type="button" data-copy="#shaValue" aria-label="sha256 özetini kopyala" title="Kopyala">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            </button>
+          </div>
+          <div class="hash-box__value" id="shaValue">4f7f8407e45e79288cd3ef7d66fbd1cd6ef05714a5e09bfba7a92217633c752b</div>
+          <div class="hash-box__note">
+            İndirdikten sonra doğrulayın:<br>
+            <code>sha256sum doruk-os-2.0-amd64.iso</code><br>
+            <strong>Not:</strong> ISO 6,73 GB olduğu için dosya GitHub deposuna değil,
+            sürüm yayınlarına (Releases) veya harici sunucuya yüklenir.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ WIKI ÖNİZLEME ============================ -->
+  <section class="section section--tight" id="wiki" aria-labelledby="wikiTitle">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Wiki</p>
+        <h2 id="wikiTitle">Sürüm notları ve rehberler.</h2>
+        <p class="lead">Her kayıt kendi tartışma başlığıyla gelir. Karta tıklayın, detayın altında yorum bırakın.</p>
+      </div>
+
+      <div class="wiki-preview">
+        <a class="up-card" href="wiki.html#/kayit/2-0" data-reveal>
+          <span class="up-card__date">6 Aralık 2026 · 2.0</span>
+          <h3>Doruk OS 2.0 — Zirve sürümü</h3>
+          <p>Marka metinleri, üç derin katman servisi, Doruk Mağaza, 102 tema paketi ve GRUB EFI düzeltmesi.</p>
+          <span class="up-card__more">Kaydı oku <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="up-card" href="wiki.html#/kayit/kurulum" data-reveal>
+          <span class="up-card__date">Rehber</span>
+          <h3>Kurulum — USB'den diske</h3>
+          <p>Ventoy veya dd ile yazma, BIOS ve UEFI önyükleme, tam disk kurulumu, kurulum sonrası servis kontrolü.</p>
+          <span class="up-card__more">Rehberi aç <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="up-card" href="wiki.html#/kayit/1-0" data-reveal>
+          <span class="up-card__date">5 Aralık 2026 · 1.0</span>
+          <h3>Doruk OS 1.0 — İlk sürüm</h3>
+          <p>Uçtan uca çalışan ilk ISO: hibrit önyükleme, Türkçe dil ve klavye, test edilmiş tam disk kurulumu.</p>
+          <span class="up-card__more">Kaydı oku <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+
+      <div style="margin-top:24px" data-reveal>
+        <a class="btn btn--ghost" href="wiki.html">Tüm wiki kayıtları</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ SSS ============================ -->
+  <section class="section" id="sss" aria-labelledby="sssTitle">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Sık sorulanlar</p>
+        <h2 id="sssTitle">Kısa cevaplar.</h2>
+      </div>
+
+      <div class="faq" data-reveal>
+        <details>
+          <summary>Doruk OS ücretsiz mi?</summary>
+          <div>Evet. İndirme, kurulum ve kullanım için ücret yok, hesap açmak gerekmiyor. Tabanı oluşturan Ubuntu ve GNOME bileşenleri kendi açık kaynak lisanslarıyla gelir.</div>
+        </details>
+        <details>
+          <summary>Ubuntu ile ilişkisi ne?</summary>
+          <div>Doruk OS, Ubuntu 24.04.4 LTS tabanlı bir dağıtımdır. Ubuntu ve Canonical, Canonical Ltd.'nin tescilli markalarıdır; Doruk OS bağımsız bir projedir ve Canonical tarafından onaylanmamıştır.</div>
+        </details>
+        <details>
+          <summary>Mağaza hangi kaynakları kullanıyor?</summary>
+          <div>Doruk Mağaza iki sekmelidir: Flathub ve Snap. Kurulum sırasında ayrıcalıklı işler polkit onayı ister. APT tabanlı klasik yol (<code>apt</code>) her zaman kullanılabilir.</div>
+        </details>
+        <details>
+          <summary>Kendi temamı ekleyebilir miyim?</summary>
+          <div>Evet. <code>.dtheme</code>, zip veya tar dosyanızı tema aracına verin; <code>~/.local/share/themes</code> altına açılır. GNOME 46'da tema seçimi <code>gnome-tweaks</code> üzerinden yapılır. GTK4/libadwaita uygulamaları üçüncü taraf temalarını kısmen yok sayar.</div>
+        </details>
+        <details>
+          <summary>Neden Doruk duvar kâğıdı yok?</summary>
+          <div>Bilinçli tercih. Masaüstü görünümü stok Yaru ve stok duvar kâğıdıyla kalıyor; biz görünümü değil, altındaki katmanı değiştiriyoruz. Kendi duvar kâğıdınızı her zaman ekleyebilirsiniz.</div>
+        </details>
+        <details>
+          <summary>32-bit veya ARM sürümü var mı?</summary>
+          <div>Yok. 2.0 yalnızca x86_64 içindir. ARM desteği şu an yol haritasında değil.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="index.html">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 4.5 29.5 27.5H2.5L16 4.5Z" stroke="#D9A441" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M16 13.5 23.2 26.4H8.8L16 13.5Z" fill="#D9A441" fill-opacity=".85"/>
+            <path d="M3.5 27.5h25" stroke="#F0C674" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <span>Doruk OS</span>
+        </a>
+        <p>Ubuntu 24.04.4 LTS tabanlı, ücretsiz masaüstü işletim sistemi. Stok GNOME görünümü, kendi derin katman servisleri.</p>
+      </div>
+
+      <div>
+        <h4>Ürün</h4>
+        <ul>
+          <li><a href="#ozellikler">Özellikler</a></li>
+          <li><a href="#ekranlar">Ekran görüntüleri</a></li>
+          <li><a href="#indir">İndirme</a></li>
+          <li><a href="#sss">SSS</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Kaynaklar</h4>
+        <ul>
+          <li><a href="wiki.html#/kayit/2-0">2.0 sürüm notları</a></li>
+          <li><a href="wiki.html#/kayit/kurulum">Kurulum rehberi</a></li>
+          <li><a href="wiki.html#/kayit/surum-dogrulama">sha256 doğrulama</a></li>
+          <li><a href="wiki.html#/kayit/yol-haritasi">Yol haritası</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Proje</h4>
+        <ul>
+          <li><a href="https://github.com/muhammetodosks/doruk-os-site" rel="noopener">GitHub deposu</a></li>
+          <li><a href="https://github.com/muhammetodosks/doruk-os-site/issues" rel="noopener">Hata bildir</a></li>
+          <li><a href="https://github.com/muhammetodosks/doruk-os-site/discussions" rel="noopener">Tartışmalar</a></li>
+          <li><a href="404.html">Sayfa bulunamadı?</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 Doruk OS projesi. Ücretsiz; garanti yok, kaynak ve belge açık.</span>
+      <span class="mono">sha256 4f7f8407…c752b · 6.731.569.152 bayt</span>
+    </div>
+  </div>
+</footer>
+
+<!-- lightbox -->
+<dialog class="lightbox" id="lightbox" aria-label="Ekran görüntüsü büyütme">
+  <img alt="">
+  <div class="lightbox__bar">
+    <span class="lightbox__title">—</span>
+    <span style="display:flex;gap:6px">
+      <button class="icon-btn" type="button" data-lb="prev" aria-label="Önceki görsel">‹</button>
+      <button class="icon-btn" type="button" data-lb="next" aria-label="Sonraki görsel">›</button>
+      <button class="icon-btn" type="button" data-close aria-label="Kapat">✕</button>
+    </span>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

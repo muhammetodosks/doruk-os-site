@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Doruk OS 2.0 — zirvede bir masaüstü">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080a0f"/>
+      <stop offset="0.55" stop-color="#0b0f16"/>
+      <stop offset="1" stop-color="#0d1119"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.18" r="0.62">
+      <stop offset="0" stop-color="#D9A441" stop-opacity="0.30"/>
+      <stop offset="0.55" stop-color="#E2703A" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldText" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F7D894"/>
+      <stop offset="0.45" stop-color="#D9A441"/>
+      <stop offset="1" stop-color="#B9812C"/>
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D9A441" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#D9A441" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#D9A441" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <g opacity="0.055" stroke="#ffffff" stroke-width="1">
+    <path d="M0 120h1200M0 240h1200M0 360h1200M0 480h1200"/>
+    <path d="M120 0v630M320 0v630M520 0v630M720 0v630M920 0v630M1120 0v630"/>
+  </g>
+
+  <path d="M0 520l150-46 132 30 140-64 118 40 136-70 168 78 108-28 148 50 120-34 160 58v116H0Z" fill="#0a0d13"/>
+  <path d="M0 556l168-28 138 20 156-44 146 34 144-38 168 50 124-20 156 30 130-24 170 42v32H0Z" fill="#0c1017"/>
+
+  <g transform="translate(88 92)">
+    <path d="M0 84 62 0l62 84Z" fill="none" stroke="#D9A441" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M46 58 62 36l16 22Z" fill="#D9A441"/>
+    <path d="M-8 84h140" stroke="#F0C674" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <text x="88" y="300" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="96" font-weight="700" letter-spacing="-4" fill="#E9ECF3">Doruk OS</text>
+  <text x="88" y="398" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="72" font-weight="700" letter-spacing="-3" fill="url(#goldText)">2.0 — zirvede bir masaüstü.</text>
+
+  <text x="88" y="470" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="26" fill="#A7B0C0">Ubuntu 24.04.4 LTS tabanlı · GNOME 46 · Hibrit BIOS + UEFI</text>
+
+  <path d="M88 506h520" stroke="url(#lineGrad)" stroke-width="2"/>
+
+  <g font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="21" fill="#6F7A8D">
+    <text x="88" y="556">Ücretsiz</text>
+    <text x="208" y="556">·</text>
+    <text x="232" y="556">6,73 GB</text>
+    <text x="356" y="556">·</text>
+    <text x="380" y="556">102 doğrulanmış tema</text>
+    <text x="620" y="556">·</text>
+    <text x="644" y="556">Flathub + Snap</text>
+  </g>
+
+  <g transform="translate(960 96)" opacity="0.9">
+    <rect x="0" y="0" width="152" height="44" rx="22" fill="#D9A441" fill-opacity="0.10" stroke="#D9A441" stroke-opacity="0.32"/>
+    <text x="76" y="29" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="18" font-weight="600" fill="#F0C674">sürüm 2.0</text>
+  </g>
+</svg>

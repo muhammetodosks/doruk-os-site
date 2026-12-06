@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://muhammetodosks.github.io/doruk-os-site/sitemap.xml
