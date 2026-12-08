@@ -1,20 +1,23 @@
-Bu klasör ekran görüntüleri için ayrılmıştır.
+Bu klasör ekran görüntüleri içindir. Galeri bu dosyaları otomatik arar
+(`assets/js/main.js` → SHOTS) ve **yalnızca var olanları** gösterir.
 
-Galeri bu dosyaları otomatik arar (assets/js/main.js → SHOTS):
-
-  01-desktop.png   Doruk OS Karşılama — ilk açılış            [VAR]
-  02-desktop.png   İlk açılış — dil ve saat karşılama akışı   [VAR]
-  03-magaza.png    Doruk Mağaza — Flathub + Snap              [bekliyor]
-  04-tema.png      Tema kataloğu (gnome-tweaks)               [bekliyor]
-  05-kurulum.png   Kurulum ekranı — Doruk OS 2.0              [bekliyor]
+  Dosya               Başlık              Açıklama
+  ------------------  ------------------  --------------------------------------------
+  01-boot.png         Önyükleme menüsü    GRUB'da Doruk OS 2.0 — Dene veya Kur
+  02-gdm.png          Giriş ekranı        GDM, Doruk logosu, oturum/güç seçenekleri
+  03-firstboot.png    İlk açılış          Doruk OS Karşılama: dil ve saat adımları
+  04-desktop.png      Masaüstü            GNOME 46, stok Yaru, Doruk duvar kâğıdı yok
+  05-magaza.png       Doruk Mağaza        Flathub + Snap, arama/kur/kaldır
+  06-terminal.png     Terminal            dorukd / memflowd / doruk-powerd durumu
+  07-doruk-info.png   Hakkında            Sürüm, taban ve sistem bilgisi
 
 Notlar
-- Dosya yoksa sitede "yakında" kartı görünür; sahte/çizim görsel üretilmez.
-- Dosyayı bu klasöre bırakıp sayfayı yenilemek yeterli; HTML değişmez.
-- 01-giris.png ve 02-masaustu.png aynı karelerin kopyalarıdır; galeri bunları
-  kullanmaz (isim sözleşmesi 01-desktop…05-*.png). Silinmesi güvenli.
-- Önerilen boyut: 1280x800 veya 1600x1000 (16:10), PNG.
-- 02-desktop.png'de "Ubuntu dağıtımına hoş geldiniz" penceresi görünüyor.
-  Marka açısından ideal değil; yeni kare geldiğinde aynı adla değiştirin.
-- Caption metinleri main.js içindeki SHOTS dizisindedir; içerik değişirse
-  oradaki `cap` ve 03–05 kart başlıklarını (index.html) güncelleyin.
+- Dosya yoksa o kart oluşturulmaz; kırık görsel veya “yakında” kartı kalmaz.
+  7 dosyanın hepsi gelince galeri 3+3+1 düzenine geçer (son kart tam genişlik).
+- Mevcut eski dosyalar (`01-desktop.png`, `02-desktop.png`, `01-giris.png`,
+  `02-masaustu.png`) yeni isimlerle çakışmaz. `01-desktop.png` sadece
+  `03-firstboot.png` gelene kadar “İlk açılış” için yedek olarak kullanılır.
+  Yeni kareler geldikten sonra eski dosyalar silinebilir.
+- Önerilen boyut 1280×800 veya 1600×1000 (16:10), PNG.
+- Başlık/açıklama metinleri `main.js` içindeki SHOTS dizisindedir; görsel içeriği
+  değişirse o metinleri güncelleyin. Lightbox bu metinleri ve klavye gezinmesini kullanır.

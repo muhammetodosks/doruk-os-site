@@ -1,6 +1,6 @@
 /* ============================================================
-   Doruk OS — wiki
-   data/updates.json okur, hash yönlendirmesi ve yorumlar.
+   Doruk OS — wiki (v2)
+   updates.json + hash yönlendirme + yorumlar (giscus / yerel demo)
    ============================================================ */
 (function () {
   'use strict';
@@ -8,18 +8,23 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   var MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
     'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 
-  var state = {
-    items: [],
-    filter: '',
-    query: '',
-    open: null,
-    loaded: false
-  };
+  var SEED = (window.DORUK_YORUMLAR && typeof window.DORUK_YORUMLAR === 'object') ? window.DORUK_YORUMLAR : {};
+  var FILTER = window.DorukFilter || { check: function () { return { ok: true }; } };
+
+  var K_COMMENTS = 'doruk-yorum-v1:';
+  var K_VOTES = 'doruk-oy-v1:';
+
+  var state = { items: [], filter: '', query: '', open: null };
+
+  var DEMO_BADGE =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
+    '<path d="M12 9v4m0 4h.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"/></svg>' +
+    'Yorumlar (yerel demo)';
+
+  /* ---------------- yardımcılar ---------------- */
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -30,20 +35,42 @@
   function prettyDate(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
     if (!m) return String(iso || '');
-    var d = parseInt(m[3], 10);
-    var mo = parseInt(m[2], 10) - 1;
-    return d + ' ' + (MONTHS[mo] || '') + ' ' + m[1];
+    return parseInt(m[3], 10) + ' ' + (MONTHS[parseInt(m[2], 10) - 1] || '') + ' ' + m[1];
   }
 
   function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+  function isReduced() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
+  function initial(name) {
+    var n = String(name || '?').trim();
+    return (n.charAt(0) || '?').toUpperCase();
+  }
+
+  function timeAgo(ts) {
+    var diff = Date.now() - ts;
+    var s = Math.max(1, Math.floor(diff / 1000));
+    if (diff < 0) return 'az önce';
+    if (s < 60) return 'az önce';
+    var m = Math.floor(s / 60);
+    if (m < 60) return m + ' dk önce';
+    var h = Math.floor(m / 60);
+    if (h < 24) return h + ' sa önce';
+    var d = Math.floor(h / 24);
+    if (d < 30) return d + ' gün önce';
+    try { return new Date(ts).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }); }
+    catch (e) { return d + ' gün önce'; }
+  }
+
+  function fullTime(ts) {
+    try { return new Date(ts).toLocaleString('tr-TR'); } catch (e) { return ''; }
+  }
 
   /* ---------------- yükleme ---------------- */
 
   function boot() {
     var host = $('#entries');
     if (!host) return;
-
-    var sidebar = $('#sideList');
 
     fetch('data/updates.json', { cache: 'no-cache' })
       .then(function (r) {
@@ -53,16 +80,14 @@
       .then(function (data) {
         if (!Array.isArray(data)) throw new Error('beklenen dizi değil');
         state.items = data.filter(function (it) { return it && it.id && it.baslik; });
-        state.loaded = true;
         renderEntries();
-        if (sidebar) renderSidebar();
+        renderSidebar();
         initSearch();
         initChips();
         handleHash(true);
         host.removeAttribute('aria-busy');
       })
       .catch(function (err) {
-        state.loaded = true;
         host.removeAttribute('aria-busy');
         host.innerHTML =
           '<div class="wiki-note" role="alert">' +
@@ -73,13 +98,19 @@
       });
   }
 
-  /* ---------------- kartlar ---------------- */
+  /* ---------------- kayıt kartları ---------------- */
+
+  function seedCount(id) {
+    var arr = SEED[id];
+    return Array.isArray(arr) ? arr.length : 0;
+  }
 
   function renderEntries() {
     var host = $('#entries');
     if (!host) return;
 
     host.innerHTML = state.items.map(function (it, i) {
+      var n = seedCount(it.id);
       return '' +
         '<section class="entry" id="kayit-' + esc(it.id) + '" data-id="' + esc(it.id) + '"' +
         ' data-tags="' + esc((it.etiketler || []).join(' ')) + '" data-search="' +
@@ -90,6 +121,7 @@
               '<span class="entry__meta">' +
                 '<time datetime="' + esc(it.tarih) + '">' + esc(prettyDate(it.tarih)) + '</time>' +
                 (it.etiketler || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') +
+                '<span class="tag tag--muted">' + n + ' yorum</span>' +
               '</span>' +
               '<span class="entry__title" role="heading" aria-level="2">' + esc(it.baslik) + '</span>' +
               '<span class="entry__sum">' + esc(it.ozet || '') + '</span>' +
@@ -108,8 +140,7 @@
     }).join('');
 
     $$('.entry', host).forEach(function (entry) {
-      var btn = $('.entry__head', entry);
-      btn.addEventListener('click', function () { toggleEntry(entry, true); });
+      $('.entry__head', entry).addEventListener('click', function () { toggleEntry(entry, true); });
     });
 
     applyFilter();
@@ -130,11 +161,8 @@
       a.addEventListener('click', function (e) {
         e.preventDefault();
         var id = a.getAttribute('data-target');
-        if (location.hash !== '#/kayit/' + id) {
-          history.replaceState(null, '', '#/kayit/' + id);
-        }
+        if (location.hash !== '#/kayit/' + id) history.replaceState(null, '', '#/kayit/' + id);
         openById(id, true);
-        setActive(id);
       });
     });
   }
@@ -147,33 +175,21 @@
 
   /* ---------------- aç / kapat ---------------- */
 
-  function detailOf(entry) { return $('.entry__detail', entry); }
-  function headOf(entry) { return $('.entry__head', entry); }
-
-  function isReduced() {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
-
   function expand(entry, animate) {
-    var detail = detailOf(entry);
-    var btn = headOf(entry);
+    var detail = $('.entry__detail', entry);
+    var btn = $('.entry__head', entry);
     if (!detail || !btn) return;
 
     entry.classList.add('is-open');
     btn.setAttribute('aria-expanded', 'true');
     mountComments(entry);
 
-    if (!animate || isReduced() || !window.gsap) {
-      detail.style.height = 'auto';
-      return;
-    }
+    if (!animate || isReduced() || !window.gsap) { detail.style.height = 'auto'; return; }
 
     var target = detail.scrollHeight;
     detail.style.height = '0px';
     window.gsap.to(detail, {
-      height: target,
-      duration: 0.5,
-      ease: 'power3.inOut',
+      height: target, duration: 0.5, ease: 'power3.inOut',
       onComplete: function () {
         detail.style.height = 'auto';
         if (window.ScrollTrigger) window.ScrollTrigger.refresh();
@@ -182,28 +198,24 @@
   }
 
   function collapse(entry, animate) {
-    var detail = detailOf(entry);
-    var btn = headOf(entry);
+    var detail = $('.entry__detail', entry);
+    var btn = $('.entry__head', entry);
     if (!detail || !btn) return;
 
     entry.classList.remove('is-open');
     btn.setAttribute('aria-expanded', 'false');
 
-    if (!animate || isReduced() || !window.gsap) {
-      detail.style.height = '0px';
-      return;
-    }
+    if (!animate || isReduced() || !window.gsap) { detail.style.height = '0px'; return; }
 
     window.gsap.to(detail, {
-      height: 0,
-      duration: 0.38,
-      ease: 'power2.inOut',
+      height: 0, duration: 0.38, ease: 'power2.inOut',
       onComplete: function () { detail.style.height = '0px'; }
     });
   }
 
   function toggleEntry(entry, animate) {
     var id = entry.getAttribute('data-id');
+
     if (entry.classList.contains('is-open')) {
       collapse(entry, animate);
       if (state.open === id) state.open = null;
@@ -212,9 +224,9 @@
       return;
     }
 
-    if (state.open) {
+    if (state.open && state.open !== id) {
       var prev = document.getElementById('kayit-' + state.open);
-      if (prev && prev !== entry) collapse(prev, animate);
+      if (prev) collapse(prev, animate);
     }
 
     state.open = id;
@@ -254,8 +266,7 @@
     if (scroll) {
       window.requestAnimationFrame(function () {
         entry.scrollIntoView({ behavior: isReduced() ? 'auto' : 'smooth', block: 'start' });
-        var btn = headOf(entry);
-        if (btn) btn.focus({ preventScroll: true });
+        $('.entry__head', entry).focus({ preventScroll: true });
       });
     }
     return true;
@@ -264,16 +275,12 @@
   /* ---------------- filtre / arama ---------------- */
 
   function applyFilter() {
-    var q = state.query;
-    var f = state.filter;
-    var visible = 0;
+    var q = state.query, f = state.filter, visible = 0;
 
     $$('.entry').forEach(function (entry) {
       var tags = entry.getAttribute('data-tags') || '';
       var hay = entry.getAttribute('data-search') || '';
-      var okTag = !f || tags.split(' ').indexOf(f) !== -1;
-      var okQ = !q || hay.indexOf(q) !== -1;
-      var show = okTag && okQ;
+      var show = (!f || tags.split(' ').indexOf(f) !== -1) && (!q || hay.indexOf(q) !== -1);
       entry.hidden = !show;
       if (show) visible++;
     });
@@ -297,9 +304,7 @@
 
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
-        input.value = '';
-        state.query = '';
-        applyFilter();
+        input.value = ''; state.query = ''; applyFilter();
       }
     });
   }
@@ -315,9 +320,7 @@
         });
 
         applyFilter();
-
-        if (f) history.replaceState(null, '', '#/etiket/' + encodeURIComponent(f));
-        else history.replaceState(null, '', '#guncellemeler');
+        history.replaceState(null, '', f ? '#/etiket/' + encodeURIComponent(f) : '#guncellemeler');
       });
     });
   }
@@ -328,36 +331,27 @@
     var h = decodeURIComponent(location.hash || '');
 
     var mKayit = /^#\/kayit\/(.+)$/.exec(h);
-    if (mKayit) {
-      var id = mKayit[1];
-      if (openById(id, true)) return;
-      return;
-    }
+    if (mKayit) { openById(mKayit[1], true); return; }
 
     var mTag = /^#\/etiket\/(.+)$/.exec(h);
     if (mTag) {
-      var tag = mTag[1];
-      state.filter = tag;
+      state.filter = mTag[1];
       $$('.chip[data-filter]').forEach(function (c) {
-        c.setAttribute('aria-pressed', c.getAttribute('data-filter') === tag ? 'true' : 'false');
+        c.setAttribute('aria-pressed', c.getAttribute('data-filter') === mTag[1] ? 'true' : 'false');
       });
       applyFilter();
       return;
     }
 
-    if (h === '#guncellemeler' || h === '' || h === '#') {
-      if (initial) {
-        state.filter = '';
-        applyFilter();
-      }
+    if (initial && (h === '#guncellemeler' || h === '' || h === '#')) {
+      state.filter = '';
+      applyFilter();
     }
   }
 
   window.addEventListener('hashchange', function () { handleHash(false); });
 
-  /* ---------------- yorumlar ---------------- */
-
-  var GISCUS_KEY = 'doruk-yorum-v1:';
+  /* ================= YORUMLAR ================= */
 
   function readGiscusConfig() {
     var el = $('#giscusConfig');
@@ -384,27 +378,27 @@
 
     var id = entry.getAttribute('data-id');
     var cfg = readGiscusConfig();
-    var title = state.items.filter(function (i) { return i.id === id; })[0];
-    var label = title ? title.baslik : id;
-
-    box.innerHTML =
-      '<div class="comments__head">' +
-        '<h4>Yorumlar</h4>' +
-        '<span class="local-badge" id="yorumRozet-' + esc(id) + '" hidden></span>' +
-      '</div>' +
-      '<div class="giscus-host" data-term="' + esc('doruk-os/' + id) + '"></div>';
+    var item = state.items.filter(function (i) { return i.id === id; })[0];
 
     if (giscusReady(cfg)) {
-      mountGiscus(box, cfg, id, label);
+      mountGiscus(box, cfg, id, item);
     } else {
-      mountLocal(box, id, label);
+      mountLocal(box, id, item);
     }
   }
 
-  function mountGiscus(box, cfg, id, label) {
-    var host = $('.giscus-host', box);
-    if (!host) return;
+  /* ----- giscus ----- */
 
+  function mountGiscus(box, cfg, id, item) {
+    box.innerHTML =
+      '<div class="comments__head">' +
+        '<h4>Yorumlar</h4>' +
+        '<span class="comments__src">GitHub Discussions · ' + esc(cfg.category || 'Yorumlar') + '</span>' +
+      '</div>' +
+      '<p class="comments__hint">Yorumlar GitHub Discussions üzerinde tutulur. Yazmak için GitHub hesabıyla giriş yapmanız istenir.</p>' +
+      '<div class="giscus-host"></div>';
+
+    var host = $('.giscus-host', box);
     var s = document.createElement('script');
     s.src = 'https://giscus.app/client.js';
     s.async = true;
@@ -423,24 +417,15 @@
     s.setAttribute('data-lang', 'tr');
     s.setAttribute('data-loading', 'lazy');
 
-    s.onerror = function () {
-      /* giscus yüklenemedi (ağ/CSP): yerel yoruma düş */
-      host.innerHTML = '';
-      mountLocal(box, id, label);
-    };
-
+    s.onerror = function () { mountLocal(box, id, item); };
     host.appendChild(s);
-
-    var hint = document.createElement('p');
-    hint.className = 'comments__hint';
-    hint.textContent = 'Yorumlar GitHub Discussions üzerinde tutulur (kategori: ' +
-      (cfg.category || 'Yorumlar') + '). Yazmak için GitHub hesabıyla giriş yapmanız istenir.';
-    box.insertBefore(hint, host);
   }
+
+  /* ----- yerel demo ----- */
 
   function loadLocal(id) {
     try {
-      var raw = localStorage.getItem(GISCUS_KEY + id);
+      var raw = localStorage.getItem(K_COMMENTS + id);
       var arr = raw ? JSON.parse(raw) : [];
       return Array.isArray(arr) ? arr : [];
     } catch (e) { return []; }
@@ -448,99 +433,147 @@
 
   function saveLocal(id, arr) {
     try {
-      localStorage.setItem(GISCUS_KEY + id, JSON.stringify(arr.slice(0, 200)));
+      localStorage.setItem(K_COMMENTS + id, JSON.stringify(arr.slice(-200)));
       return true;
     } catch (e) { return false; }
   }
 
-  function timeAgo(ts) {
-    var s = Math.max(1, Math.floor((Date.now() - ts) / 1000));
-    if (s < 60) return 'az önce';
-    var m = Math.floor(s / 60);
-    if (m < 60) return m + ' dk önce';
-    var h = Math.floor(m / 60);
-    if (h < 24) return h + ' sa önce';
-    var d = Math.floor(h / 24);
-    if (d < 30) return d + ' gün önce';
+  function loadVotes(id) {
     try {
-      return new Date(ts).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
-    } catch (e) { return d + ' gün önce'; }
+      var raw = localStorage.getItem(K_VOTES + id);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
   }
 
-  function mountLocal(box, id, label) {
-    var badge = $('#yorumRozet-' + id);
-    if (badge) {
-      badge.hidden = false;
-      badge.innerHTML =
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
-        '<path d="M12 9v4m0 4h.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z"/></svg>' +
-        'Yorumlar (yerel demo)';
-    }
+  function saveVotes(id, arr) {
+    try { localStorage.setItem(K_VOTES + id, JSON.stringify(arr.slice(-400))); } catch (e) {}
+  }
 
-    var hint = document.createElement('p');
-    hint.className = 'comments__hint';
-    hint.textContent = 'giscus henüz yapılandırılmadı. Yorumlar yalnızca bu tarayıcıda saklanır, ' +
-      'sunucuya gönderilmez ve başka ziyaretçiler görmez. Kalıcı yorumlar için README\u2019deki ' +
-      'giscus kurulumunu tamamlayın.';
+  function seedComments(id) {
+    var raw = SEED[id];
+    if (!Array.isArray(raw)) return [];
+    return raw.map(function (c, i) {
+      return {
+        cid: 'seed-' + id + '-' + i,
+        ad: c.ad,
+        metin: c.metin,
+        ts: Date.parse(c.ts) || Date.now(),
+        faydali: Math.max(0, Math.min(3, Number(c.faydali) || 0)),
+        yerel: false
+      };
+    });
+  }
 
-    var host = $('.giscus-host', box);
-    if (!host) return;
-    box.insertBefore(hint, host);
+  function allComments(id) {
+    var locals = loadLocal(id).map(function (c) {
+      return {
+        cid: c.cid || ('local-' + c.ts),
+        ad: c.ad,
+        metin: c.metin,
+        ts: Number(c.ts) || Date.now(),
+        faydali: 0,
+        yerel: true
+      };
+    });
 
-    host.innerHTML =
-      '<div class="local-comments">' +
-        '<form class="lc-form" novalidate>' +
-          '<div class="lc-row">' +
+    return seedComments(id).concat(locals).sort(function (a, b) { return b.ts - a.ts; });
+  }
+
+  function mountLocal(box, id, item) {
+    var label = item ? item.baslik : id;
+
+    box.innerHTML =
+      '<div class="comments__head">' +
+        '<h4>Yorumlar <span class="comments__count" data-comments-count>0</span></h4>' +
+        '<span class="local-badge">' + DEMO_BADGE + '</span>' +
+      '</div>' +
+      '<p class="comments__hint">Bu kayda özel demo yorumlar aşağıda. Yeni yorumunuz yalnızca bu tarayıcıda saklanır, sunucuya gönderilmez ve başka ziyaretçiler görmez. Kalıcı yorumlar için giscus kurulumu README’de.</p>' +
+      '<form class="lc-form" novalidate>' +
+        '<div class="lc-row">' +
+          '<div class="lc-field">' +
             '<label class="sr-only" for="lc-ad-' + esc(id) + '">Adınız</label>' +
             '<input id="lc-ad-' + esc(id) + '" name="ad" type="text" maxlength="40" autocomplete="nickname" placeholder="Adınız">' +
+            '<p class="lc-error" id="lc-ad-err-' + esc(id) + '" role="alert"></p>' +
+          '</div>' +
+          '<div class="lc-field">' +
             '<label class="sr-only" for="lc-yorum-' + esc(id) + '">Yorumunuz</label>' +
             '<textarea id="lc-yorum-' + esc(id) + '" name="yorum" maxlength="800" placeholder="Bu kayıt hakkında ne düşünüyorsunuz?"></textarea>' +
+            '<p class="lc-error" id="lc-yorum-err-' + esc(id) + '" role="alert"></p>' +
           '</div>' +
-          '<div class="lc-foot">' +
-            '<span class="lc-count" aria-live="polite">0 yorum</span>' +
-            '<span class="lc-msg" role="status"></span>' +
-            '<button class="btn btn--sm btn--gold" type="submit">Yorum ekle</button>' +
-          '</div>' +
-        '</form>' +
-        '<ul class="lc-list" aria-label="Yerel yorumlar"></ul>' +
-      '</div>';
+        '</div>' +
+        '<div class="lc-foot">' +
+          '<span class="lc-hint">Bağlantı, marka adı ve yönetici taklidi içeren yorumlar engellenir.</span>' +
+          '<button class="btn btn--sm btn--gold" type="submit">Yorum ekle</button>' +
+        '</div>' +
+      '</form>' +
+      '<ul class="lc-list" aria-label="' + esc(label) + ' yorumları"></ul>';
 
-    var form = $('.lc-form', host);
-    var list = $('.lc-list', host);
-    var count = $('.lc-count', host);
-    var msg = $('.lc-msg', host);
+    var form = $('.lc-form', box);
+    var list = $('.lc-list', box);
+    var countEl = $('[data-comments-count]', box);
     var adInput = $('input[name="ad"]', form);
     var textInput = $('textarea[name="yorum"]', form);
+    var adErr = $('#lc-ad-err-' + id, box);
+    var textErr = $('#lc-yorum-err-' + id, box);
+
+    function setErr(input, errEl, msg) {
+      errEl.textContent = msg || '';
+      if (msg) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    }
 
     function paint() {
-      var arr = loadLocal(id);
-      /* yeniden eskiye */
-      var sorted = arr.slice().sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+      var list_ = allComments(id);
+      var votes = loadVotes(id);
 
-      count.textContent = sorted.length + ' yorum';
+      if (countEl) countEl.textContent = list_.length + ' yorum';
 
-      if (!sorted.length) {
+      if (!list_.length) {
         list.innerHTML = '<li class="lc-empty">Henüz yorum yok. İlk yorumu siz yazın.</li>';
         return;
       }
 
-      list.innerHTML = sorted.map(function (c) {
-        return '<li class="lc-item" data-ts="' + esc(c.ts) + '">' +
+      list.innerHTML = list_.map(function (c) {
+        var voted = votes.indexOf(c.cid) !== -1;
+        var total = c.faydali + (voted ? 1 : 0);
+
+        return '<li class="lc-item' + (c.yerel ? ' lc-item--local' : '') + '">' +
           '<div class="lc-item__top">' +
-            '<span class="lc-item__who">' + esc(c.ad || 'Anonim') + '</span>' +
-            '<span class="lc-item__when" title="' + esc(new Date(c.ts).toLocaleString('tr-TR')) + '">' +
-              esc(timeAgo(c.ts)) +
-              ' <button class="icon-btn" type="button" data-del="' + esc(c.ts) + '" title="Yorumu sil" aria-label="Yorumu sil" style="width:22px;height:22px;border:0;background:none;color:#6f7a8d;margin-left:4px">&times;</button>' +
+            '<span class="lc-item__who">' +
+              '<span class="lc-item__avatar" aria-hidden="true">' + esc(initial(c.ad)) + '</span>' +
+              esc(c.ad) +
+            '</span>' +
+            '<span class="lc-item__when">' +
+              '<time datetime="' + esc(new Date(c.ts).toISOString()) + '" title="' + esc(fullTime(c.ts)) + '">' + esc(timeAgo(c.ts)) + '</time>' +
+              (c.yerel ? '<button class="lc-del" type="button" data-del="' + esc(c.cid) + '" title="Yorumu sil" aria-label="Yorumu sil">×</button>' : '') +
             '</span>' +
           '</div>' +
-          '<p class="lc-item__text">' + esc(c.text) + '</p>' +
+          '<p class="lc-item__text">' + esc(c.metin) + '</p>' +
+          '<div class="lc-item__foot">' +
+            '<button class="vote" type="button" data-vote="' + esc(c.cid) + '" aria-pressed="' + (voted ? 'true' : 'false') + '">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10h4Zm0 0 4.5-8a2 2 0 0 1 3.8 1.2L14 9h5.2a2 2 0 0 1 1.9 2.6l-2.3 7A2 2 0 0 1 16.9 20H7"/></svg>' +
+              'Faydalı' + (total ? ' · ' + total : '') +
+            '</button>' +
+          '</div>' +
         '</li>';
       }).join('');
 
+      $$('[data-vote]', list).forEach(function (b) {
+        b.addEventListener('click', function () {
+          var cid = b.getAttribute('data-vote');
+          var v = loadVotes(id);
+          var at = v.indexOf(cid);
+          if (at === -1) v.push(cid); else v.splice(at, 1);
+          saveVotes(id, v);
+          paint();
+        });
+      });
+
       $$('[data-del]', list).forEach(function (b) {
         b.addEventListener('click', function () {
-          var ts = Number(b.getAttribute('data-del'));
-          var next = loadLocal(id).filter(function (c) { return Number(c.ts) !== ts; });
+          var cid = b.getAttribute('data-del');
+          var next = loadLocal(id).filter(function (c) { return (c.cid || ('local-' + c.ts)) !== cid; });
           saveLocal(id, next);
           paint();
         });
@@ -549,29 +582,42 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var ad = (adInput.value || '').trim();
+      setErr(adInput, adErr, '');
+      setErr(textInput, textErr, '');
+
+      var ad = (adInput.value || '').trim().replace(/\s+/g, ' ');
       var text = (textInput.value || '').trim();
 
       if (ad.length < 2) {
-        msg.textContent = 'En az 2 karakterlik bir ad yazın.';
+        setErr(adInput, adErr, 'Adınızı yazın (en az 2 karakter).');
         adInput.focus();
         return;
       }
       if (text.length < 3) {
-        msg.textContent = 'Yorum en az 3 karakter olmalı.';
+        setErr(textInput, textErr, 'Yorumunuzu yazın (en az 3 karakter).');
         textInput.focus();
         return;
       }
-      if (/https?:\/\//i.test(text)) {
-        msg.textContent = 'Bağlantı içeren yorumlar yerel demoda kabul edilmez.';
+
+      var fAd = FILTER.check(ad);
+      if (!fAd.ok) {
+        setErr(adInput, adErr, 'Bu ifade kullanılamaz: ' + fAd.word);
+        adInput.focus();
         return;
       }
 
-      msg.textContent = '';
+      var fText = FILTER.check(text);
+      if (!fText.ok) {
+        setErr(textInput, textErr, 'Bu ifade kullanılamaz: ' + fText.word);
+        textInput.focus();
+        return;
+      }
+
+      var ts = Date.now();
       var arr = loadLocal(id);
-      arr.push({ ad: ad.slice(0, 40), text: text.slice(0, 800), ts: Date.now() });
+      arr.push({ cid: 'local-' + ts, ad: ad.slice(0, 40), metin: text.slice(0, 800), ts: ts });
       if (!saveLocal(id, arr)) {
-        msg.textContent = 'Tarayıcı depolaması kapalı; yorum kaydedilemedi.';
+        setErr(textInput, textErr, 'Tarayıcı depolaması kapalı; yorum kaydedilemedi.');
         return;
       }
 
@@ -589,9 +635,6 @@
 
   /* ---------------- başlat ---------------- */
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else {
-    boot();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();

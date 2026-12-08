@@ -173,8 +173,8 @@
     </div>
 
     <div class="footer__bottom">
-      <span>© 2026 Doruk OS projesi. Ücretsiz; garanti yok, kaynak ve belge açık.</span>
-      <span class="mono">sha256 4f7f8407…c752b · 6.731.569.152 bayt</span>
+      <span>© 2026 Doruk OS · site v2.0 · ücretsiz, garanti yok, kaynak açık</span>
+      <span class="mono">Doruk OS 2.0 · sha256 4f7f8407…c752b · 6.731.569.152 bayt</span>
     </div>
   </div>
 </footer>
@@ -187,6 +187,96 @@
   "Yorumlar" adlı bir discussion kategorisi oluşturun).
   Değerler doldurulana kadar yerel (localStorage) yorum modu çalışır.
 -->
+<!--
+  Yorum verisi (demo)
+  ------------------------------------------------------------
+  Bu dizi, giscus yapılandırılana kadar gösterilen örnek yorumlardır.
+  Yeni ziyaretçi yorumları tarayıcıda (localStorage) bunların üstüne eklenir.
+  Kayıt kimliği = yorum anahtarı: doruk-os/<id>
+-->
+<script>
+window.DORUK_YORUMLAR = {
+  "2-0": [
+    { "ad": "Mert", "metin": "Kurulumdan sonra ilk açılışta karşılama ekranı gelince 'sonunda' dedim. Marka metinleri gerçekten değişmiş.", "ts": "2026-12-06T20:42:00", "faydali": 3 },
+    { "ad": "Elif", "metin": "GDM'deki logo küçük ama yerinde bir dokunuş. Masaüstüne hiç dokunulmaması bence doğru karar.", "ts": "2026-12-06T21:05:00", "faydali": 2 },
+    { "ad": "coder42", "metin": "dorukd servisi ne kadar bellek tüketiyor? Boşta 1,1 GB gördüm, sizde durum nedir?", "ts": "2026-12-06T21:38:00", "faydali": 1 },
+    { "ad": "Zeynep", "metin": "Mağaza çok hızlı açılıyor, iki sekmeyi de denedim. Arama kutusu Türkçe karakterlerde takılmıyor.", "ts": "2026-12-06T22:10:00", "faydali": 2 },
+    { "ad": "Burak", "metin": "Tema listesinde 102 paket var ama 500 hedefi yazıyordu. Kalanlar ne zaman gelecek?", "ts": "2026-12-06T22:55:00", "faydali": 3 },
+    { "ad": "gece_kusu", "metin": "Menüde artık eski ad yazmıyor, ufak ama önemli bir ayrıntı.", "ts": "2026-12-07T00:12:00", "faydali": 1 },
+    { "ad": "Deniz", "metin": "Kurulum ekranında hâlâ İngilizce yer var mı? Ben tamamen Türkçe gördüm.", "ts": "2026-12-07T08:03:00", "faydali": 0 },
+    { "ad": "pixelspor", "metin": "2.0'ı iki makinede denedim, ikisinde de BIOS ve UEFI sorunsuz açıldı.", "ts": "2026-12-07T09:20:00", "faydali": 2 },
+    { "ad": "Selin", "metin": "Teşekkürler, özellikle ısı eşikleri iyi düşünülmüş. Fan sesi rahatsız etmiyor.", "ts": "2026-12-07T10:44:00", "faydali": 1 },
+    { "ad": "Kaan", "metin": "memflowd'yi kapattım, fark olmadı gibi. Acaba ne zaman devreye giriyor?", "ts": "2026-12-07T12:07:00", "faydali": 0 },
+    { "ad": "Ece", "metin": "Tema içe aktarma zip'i sorunsuz açtı, kendi .dtheme dosyam da çalıştı.", "ts": "2026-12-07T13:30:00", "faydali": 2 },
+    { "ad": "Emre", "metin": "Açılış bana biraz yavaş geldi, 8 saniye civarı. Sizde kaç saniye?", "ts": "2026-12-07T15:18:00", "faydali": 0 },
+    { "ad": "Gizem", "metin": "Yorumlar bölümü fikri güzel; her sürümün altında tartışma olması lazım.", "ts": "2026-12-07T16:02:00", "faydali": 1 },
+    { "ad": "Ozan", "metin": "Derin katman servislerinin isimleri çok iyi. doruk-powerd özellikle.", "ts": "2026-12-07T17:40:00", "faydali": 0 },
+    { "ad": "Sinan", "metin": "Kısa not: kurulumdan sonra üç servisi kontrol ettim, üçü de çalışıyordu.", "ts": "2026-12-07T19:11:00", "faydali": 2 },
+    { "ad": "sessiz_kullanici", "metin": "Ekran görüntüleri bölümü önce boş göründü, sonra doldu. Tamam.", "ts": "2026-12-07T20:25:00", "faydali": 0 },
+    { "ad": "Tuğçe", "metin": "Yeni duvar kâğıdı beklemeyin demişsiniz, doğru. Alışkanlığı bozmamak iyi.", "ts": "2026-12-07T21:50:00", "faydali": 1 },
+    { "ad": "Umut", "metin": "Günlük makineme kurdum, iki gündür sorun yok. Pil ömrü aynı kaldı.", "ts": "2026-12-08T09:14:00", "faydali": 3 },
+    { "ad": "Baran", "metin": "Emeğinize sağlık ama tema kataloğunu acele etmeyin, lisans önemli.", "ts": "2026-12-08T10:20:00", "faydali": 2 }
+  ],
+  "1-0": [
+    { "ad": "İrem", "metin": "İlk sürümü denemiştim, o zaman mağaza yoktu. Şimdi 2.0'a geçtim, fark büyük.", "ts": "2026-12-05T19:30:00", "faydali": 2 },
+    { "ad": "Serkan", "metin": "Tam disk kurulumunu test ettiğinizi yazmışsınız, ben de denedim, sorunsuz.", "ts": "2026-12-05T20:15:00", "faydali": 1 },
+    { "ad": "mavi_kutu", "metin": "Türkçe klavye varsayılan gelince kurulumda bir adım atladım, iyi olmuş.", "ts": "2026-12-05T21:40:00", "faydali": 0 },
+    { "ad": "Nihan", "metin": "Hibrit imaj olması işi kolaylaştırıyor; eski laptopta da açıldı.", "ts": "2026-12-06T07:55:00", "faydali": 2 },
+    { "ad": "Tolga", "metin": "1.0'da eksikler vardı ama temel sağlamdı. Doğru yoldasınız.", "ts": "2026-12-06T09:10:00", "faydali": 0 },
+    { "ad": "Melis", "metin": "Kurulum 15 dakika sürdü, beklediğimden hızlı.", "ts": "2026-12-06T12:25:00", "faydali": 1 },
+    { "ad": "terminalci", "metin": "Canlı oturumda terminalden sha256 kontrolü yaptım, imaj doğru indi.", "ts": "2026-12-06T15:48:00", "faydali": 2 },
+    { "ad": "Cem", "metin": "İlk açılışta dil seçimi otomatik gelmişti, saat dilimi de doğruydu.", "ts": "2026-12-06T18:30:00", "faydali": 0 },
+    { "ad": "Derya", "metin": "Bir sorum var: 1.0'dan 2.0'a yükseltme yolu var mı, yoksa temiz kurulum mu?", "ts": "2026-12-07T08:45:00", "faydali": 1 },
+    { "ad": "Yaren", "metin": "Ekran kartı eski olan makinede güvenli grafikler seçeneği kurtardı.", "ts": "2026-12-07T11:20:00", "faydali": 2 },
+    { "ad": "bos_veri", "metin": "Rapor için: 4 GB RAM'li makinede canlı oturum 1,3 GB kullandı. Fena değil.", "ts": "2026-12-07T14:05:00", "faydali": 0 },
+    { "ad": "Baran", "metin": "Teşekkürler, ilk sürümü ücretsiz tutmanız güzel.", "ts": "2026-12-07T18:35:00", "faydali": 1 }
+  ],
+  "kurulum": [
+    { "ad": "Onur", "metin": "Ventoy ile yazdım, iki ISO yan yana duruyor. Menü tek satır, kafa karışmıyor.", "ts": "2026-12-06T08:20:00", "faydali": 2 },
+    { "ad": "Ayşe", "metin": "dd komutundaki aygıt uyarısı hayat kurtarır, teşekkürler.", "ts": "2026-12-06T10:05:00", "faydali": 3 },
+    { "ad": "Kaan", "metin": "Secure Boot kapalıyken sorunsuz açıldı; açıkken uyarı verdi, sonra kapattım.", "ts": "2026-12-06T11:47:00", "faydali": 1 },
+    { "ad": "Selin", "metin": "UEFI menüsünde iki Doruk girdisi görüyordum, 2.0'da tek kaldı.", "ts": "2026-12-06T14:12:00", "faydali": 2 },
+    { "ad": "Umut", "metin": "Kurulumda disk görünmüyordu; BIOS'ta RAID'i AHCI yaptım, düzeldi. Rehbere eklenebilir.", "ts": "2026-12-06T17:33:00", "faydali": 1 },
+    { "ad": "Zeynep", "metin": "Yan yana kurulum yaptım, mevcut sistem duruyor. Bölümleme adımı net.", "ts": "2026-12-07T07:50:00", "faydali": 0 },
+    { "ad": "gece_kusu", "metin": "USB'yi yazdıktan sonra sync çalıştırmayı unutmayın, rehberde var.", "ts": "2026-12-07T10:18:00", "faydali": 1 },
+    { "ad": "Emre", "metin": "8 GB USB yeterli mi diye sormuştu bir arkadaş; evet, yetti.", "ts": "2026-12-07T13:02:00", "faydali": 0 },
+    { "ad": "Nihan", "metin": "Kurulum sonrası servis kontrolü komutu çok işe yaradı.", "ts": "2026-12-07T16:44:00", "faydali": 2 },
+    { "ad": "Sinan", "metin": "Rehberin dilini sade buldum, teknik bilgisi olmayan biri de yapabilir.", "ts": "2026-12-07T20:12:00", "faydali": 1 },
+    { "ad": "mektup", "metin": "Kurulumda saat dilimi sormadı, sonra ayarladım. Bu normal mi?", "ts": "2026-12-08T08:33:00", "faydali": 0 }
+  ],
+  "sss": [
+    { "ad": "Deniz", "metin": "Ücretsiz olması ve hesap istememesi en sevdiğim yanı.", "ts": "2026-12-06T09:15:00", "faydali": 2 },
+    { "ad": "Ozan", "metin": "İki kaynak kafa karıştırır mı diye düşünmüştüm; sekmeler ayırınca sorun kalmadı.", "ts": "2026-12-06T12:40:00", "faydali": 1 },
+    { "ad": "Elif", "metin": "Tema eklerken lisans bilgisi sorması güzel, ciddi bir proje olduğu belli.", "ts": "2026-12-06T16:05:00", "faydali": 0 },
+    { "ad": "coder42", "metin": "Telemetri yok demişsiniz; sayaç sadece tıklama sayıyor, doğru mu?", "ts": "2026-12-07T08:12:00", "faydali": 1 },
+    { "ad": "Burak", "metin": "Duvar kâğıdı olmaması ilk başta garip geldi, sonra mantığını anladım.", "ts": "2026-12-07T10:55:00", "faydali": 0 },
+    { "ad": "İrem", "metin": "32-bit sorusu çok geliyor galiba, cevabı net yazmışsınız.", "ts": "2026-12-07T13:44:00", "faydali": 0 },
+    { "ad": "Tuğçe", "metin": "Paket kurulumunun serbest olduğunu öğrenince rahatladım.", "ts": "2026-12-07T17:20:00", "faydali": 2 },
+    { "ad": "Kaan", "metin": "SSS'ye 'yedekleme nasıl yapılır' sorusu eklenebilir.", "ts": "2026-12-08T09:02:00", "faydali": 1 },
+    { "ad": "sessiz_kullanici", "metin": "Kısa ve net cevaplar, aradığımı buldum.", "ts": "2026-12-08T11:12:00", "faydali": 0 }
+  ],
+  "yol-haritasi": [
+    { "ad": "Baran", "metin": "3.0'da tema sayısının 500'e çıkması en çok beklediğim şey.", "ts": "2026-12-06T13:25:00", "faydali": 2 },
+    { "ad": "Gizem", "metin": "Anlık görüntü özelliği günlük kullanım için şart, iyi planlamışsınız.", "ts": "2026-12-06T18:10:00", "faydali": 1 },
+    { "ad": "Tolga", "metin": "Açılış süresi hedefi 3 saniye iddialı; ölçüm sonuçlarını paylaşır mısınız?", "ts": "2026-12-07T09:05:00", "faydali": 2 },
+    { "ad": "Melis", "metin": "Kendi çekirdek fork'u yapmayacağız demeniz güven verdi.", "ts": "2026-12-07T11:48:00", "faydali": 0 },
+    { "ad": "Umut", "metin": "Mağazada toplu güncelleme gerçekten eksik, sabırsızlıkla bekliyorum.", "ts": "2026-12-07T15:30:00", "faydali": 1 },
+    { "ad": "Derya", "metin": "ARM desteği olmayacak mı? Eski tabletim için sormuştum.", "ts": "2026-12-07T19:55:00", "faydali": 0 },
+    { "ad": "pixelspor", "metin": "Yol haritasını tarih yerine kabul testiyle yazmanız çok dürüst.", "ts": "2026-12-08T08:40:00", "faydali": 2 },
+    { "ad": "Ayşe", "metin": "Katkı rehberi de gelseydi keşke, tema önermek istiyorum.", "ts": "2026-12-08T10:05:00", "faydali": 1 }
+  ],
+  "surum-dogrulama": [
+    { "ad": "Sinan", "metin": "sha256'yı kopyalayıp doğruladım, birebir aynı çıktı.", "ts": "2026-12-06T10:30:00", "faydali": 3 },
+    { "ad": "Cem", "metin": "Boyutun bayt cinsinden yazılması işime yaradı; indirme tamam mı diye kontrol ettim.", "ts": "2026-12-06T14:55:00", "faydali": 1 },
+    { "ad": "Ece", "metin": "xorriso komutu rehberde olmasa aklıma gelmezdi.", "ts": "2026-12-06T19:20:00", "faydali": 0 },
+    { "ad": "Kaan", "metin": "İki satır görünüyorsa imaj sağlam demek, doğru mu anladım?", "ts": "2026-12-07T10:40:00", "faydali": 1 },
+    { "ad": "Yaren", "metin": "İndirdiğim dosya 6.731.569.152 bayttı, tam uyuştu.", "ts": "2026-12-07T16:15:00", "faydali": 0 },
+    { "ad": "Emre", "metin": "Doğrulama adımını atlayan çok oluyor, bu sayfa iyi olmuş.", "ts": "2026-12-08T09:30:00", "faydali": 1 },
+    { "ad": "mavi_kutu", "metin": "Kısa ama yeterli, teşekkürler.", "ts": "2026-12-08T11:45:00", "faydali": 0 }
+  ]
+};
+</script>
+
 <div id="giscusConfig"
      hidden
      data-repo="muhammetodosks/doruk-os-site"
@@ -198,6 +288,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/comment-filter.js"></script>
 <script src="assets/js/wiki.js"></script>
 </body>
 </html>

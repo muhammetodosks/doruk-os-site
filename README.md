@@ -1,32 +1,38 @@
-# Doruk OS — web sitesi ve wiki
+# Doruk OS — web sitesi ve wiki (v2)
 
-Saf statik site: **derleme adımı yok**. HTML + CSS + JS dosyaları olduğu gibi yayınlanır.
-Animasyon için GSAP + ScrollTrigger (jsDelivr CDN) kullanılır; başka kütüphane yoktur.
+Saf statik site: **derleme adımı yok**. HTML + CSS + JS olduğu gibi yayınlanır.
+Animasyon için GSAP + ScrollTrigger (jsDelivr CDN); başka kütüphane yoktur.
 
 ```
 web/
-├── index.html              ana sayfa (hero, özellikler, galeri, indirme, wiki önizleme, SSS)
-├── wiki.html               tek sayfa wiki + hash yönlendirme + yorumlar
-├── 404.html                özel hata sayfası (GitHub Pages otomatik kullanır)
-├── robots.txt
-├── sitemap.xml
-├── .nojekyll               GitHub Pages'in Jekyll'i atlaması için
-├── data/
-│   └── updates.json        tüm wiki kayıtları (kaynak veri)
+├── index.html              açılış örtüsü, hero, özellikler, 7 kareli galeri,
+│                           indirme, wiki önizleme, SSS
+├── wiki.html               tek sayfa wiki + hash yönlendirme + 66 yorum
+├── 404.html                özel hata sayfası
+├── robots.txt / sitemap.xml / .nojekyll
+├── data/updates.json       6 wiki kaydı (kaynak veri)
 ├── assets/
-│   ├── css/style.css
-│   ├── js/main.js          gezinme, sayaç, galeri/lightbox, GSAP animasyonları
-│   ├── js/wiki.js          kayıt listesi, hash yönlendirme, yorumlar (giscus/yerel)
+│   ├── css/style.css       8pt ızgara, koyu tema + altın, tüm bileşenler
+│   ├── js/main.js          splash, sayaç, galeri/lightbox, scrollspy, reveal
+│   ├── js/wiki.js          kayıtlar, hash routing, yorumlar, oylar
+│   ├── js/comment-filter.js  yasaklı ifade / bağlantı / küfür filtresi
 │   ├── favicon.svg
-│   └── og-cover.svg        sosyal medya kartı (1200×630)
-└── screenshots/
-    └── README.md           01-desktop.png … 05-kurulum.png buraya
+│   └── og-cover.svg|png    sosyal kart (1200×630)
+└── screenshots/            01-boot … 07-doruk-info (bkz. README orada)
 ```
 
-## Yerelde çalıştırma
+## v2'de ne değişti
 
-`data/updates.json` `fetch` ile okunduğu için dosyayı çift tıklayarak açmak çalışmaz
-(tarayıcı `file://` isteklerini engeller). Bir sunucu kullanın:
+| Konu | v2 |
+|---|---|
+| Açılış | Tam ekran splash: logo çizimi + isim + ilerleme çubuğu, ~1,55 sn, **Atla** düğmesi ve Esc/Enter. `prefers-reduced-motion` → hiç gösterilmez. |
+| Sayaç | Hedef **10.000+ indirme**; splash bitince GSAP sayım animasyonu. |
+| Galeri | 7 kare (`01-boot` … `07-doruk-info`), başlık + açıklama, lightbox + ok tuşları. Dosya yoksa kart hiç oluşturulmaz (kırık görsel yok). |
+| Yorumlar | 66 gömülü demo yorum + ziyaretçi yorumları (localStorage), “faydalı” oyu, silme, Türkçe hata mesajlı yasaklı ifade filtresi. |
+| Navigasyon | Sticky nav + IntersectionObserver ile aktif bölüm vurgusu, mobil menü, bölüm geçiş çizgileri. |
+| Tipografi | Inter/system, daha sıkı başlık letter-spacing, tablo rakamları, 8pt aralık ölçeği. |
+
+## Yerelde çalıştırma
 
 ```bash
 cd web
@@ -34,193 +40,153 @@ python3 -m http.server 8000
 # http://localhost:8000/
 ```
 
-Hızlı kontrol:
+`data/updates.json` `fetch` ile okunur; dosyayı çift tıklayarak açmak çalışmaz.
+
+### Doğrulama komutları
 
 ```bash
 node --check assets/js/main.js
 node --check assets/js/wiki.js
+node --check assets/js/comment-filter.js
 python3 -c "import json;json.load(open('data/updates.json'))"
-curl -s -o /dev/null -w '%{http_code} /\n'  http://localhost:8000/
-curl -s -o /dev/null -w '%{http_code} /wiki.html\n' http://localhost:8000/wiki.html
-curl -s -o /dev/null -w '%{http_code} /404.html\n'  http://localhost:8000/404.html
+
+# yorum dağılımı (66)
+python3 - <<'PY'
+import re,json
+s=open('wiki.html',encoding='utf-8').read()
+m=re.search(r'window\.DORUK_YORUMLAR\s*=\s*(\{.*?\n\});', s, re.S) or re.search(r'window\.DORUK_YORUMLAR\s*=\s*(\{.*\});', s, re.S)
+d=json.loads(m.group(1))
+for k,v in d.items(): print(k, len(v))
+print('toplam', sum(len(v) for v in d.values()))
+PY
+```
+
+Filtre testi (Node):
+
+```bash
+node -e "const f=require('./assets/js/comment-filter.js');
+console.log(f.check('Şifremi unuttum')); console.log(f.check('Kurulum kolaydı'));"
 ```
 
 ## Yayınlama (GitHub Pages)
 
-Depo adı: **muhammetodosks/doruk-os-site** (site kökü `web/` klasörü).
+Depo **muhammetodosks/doruk-os-site** zaten var; Pages `main` / kök dizinden yayınlanıyor:
+<https://muhammetodosks.github.io/doruk-os-site/>
 
-### 1. Depoyu oluştur ve ilk push
+Bu sürümde **commit atılmadı** (yayını lider yapıyor). Yayın adımları:
 
 ```bash
 cd /mnt/anka/apexos/web
-git init
-git add .
-git commit -m "Doruk OS sitesi: ana sayfa, wiki, yorumlar"
-git branch -M main
+git status                 # v2 değişikliklerini gör
+git add -A
+git commit -m "Site v2: splash, 10.000+ sayaç, 7 kareli galeri, 66 yorum + filtre"
+git push origin main
+```
+
+Pages, `main` dalına gelen push'tan sonra kendiliğinden derlenir (legacy build, `.nojekyll` var).
+Yeni depo oluşturmak gerekirse:
+
+```bash
 gh repo create muhammetodosks/doruk-os-site --public --source=. --remote=origin --push
-```
-
-Depo zaten varsa:
-
-```bash
-git remote add origin https://github.com/muhammetodosks/doruk-os-site.git
-git push -u origin main
-```
-
-### 2. Pages'i aç
-
-```bash
 gh api -X POST repos/muhammetodosks/doruk-os-site/pages \
   -f 'source[branch]=main' -f 'source[path]=/'
 ```
 
-veya arayüzden: **Settings → Pages → Source: Deploy from a branch → main / (root)**.
+### ISO bağlantısı
 
-Birkaç dakika sonra: <https://muhammetodosks.github.io/doruk-os-site/>
-
-> Kök dizinde `.nojekyll` var; alt çizgiyle başlayan dosya/klasörler de sorunsuz servis edilir.
-> Tüm bağlantılar göreli (`assets/...`, `wiki.html`), bu yüzden alt dizinde yayınlanmak üzere hazır.
-
-### 3. Özel alan adı (opsiyonel)
-
-`Settings → Pages → Custom domain` üzerinden ekleyin, repoya `CNAME` dosyası koyun.
-`index.html` / `wiki.html` içindeki `og:url` ve `canonical` değerlerini yeni adrese göre güncelleyin.
-
-## ISO bağlantısı
-
-`assets/js/main.js` dosyasının başındaki `SITE.downloadUrl` değişkeni tüm "İndir"
-butonlarını besler (şu an sürümler sayfasına gider).
-
-ISO **6,73 GB** olduğu için GitHub deposuna veya Pages'e konamaz (dosya başına 100 MB,
-Git LFS kotalı). İki seçenek:
-
-1. **GitHub Releases** — tek dosya limiti 2 GB; 6,73 GB'lık imajı 2 GB'lık parçalara
-   bölüp (`split -b 1900M`) yükleyin, kurulum rehberine birleştirme adımını ekleyin.
-2. **Harici sunucu / CDN** — ISO'yu oraya koyun, `downloadUrl`'i doğrudan dosya
-   bağlantısıyla değiştirin:
-
-```js
-downloadUrl: 'https://mirror.ornek.com/doruk-os/doruk-os-2.0-amd64.iso',
-```
-
-`sha256` ve boyut metinleri `index.html` ile `data/updates.json` (kayıt: `surum-dogrulama`)
-içinde sabittir; imajı yeniden derlerseniz ikisini de güncelleyin.
+`assets/js/main.js` → `SITE.downloadUrl` tüm “İndir” butonlarını besler (şu an Releases).
+ISO 6,73 GB olduğundan depoya/Pages'e konamaz: Releases (2 GB limiti → `split -b 1900M`)
+veya harici mirror + doğrudan dosya URL'si.
 
 ## İndirme sayacı
 
-`assets/js/main.js` başındaki yapılandırma:
+| Değişken | Değer |
+|---|---|
+| `counterBase` | `10000` (hedef; hiçbir servise ulaşılamazsa gösterilen) |
+| `fallbackRead/Up` | `https://abacus.jasoncameron.dev/{get,hit}/doruk-os/downloads` (gerçek sayaç, 10.000'e seed edildi) |
+| `counterRead/Up` | counterapi.dev v1 (belge uyumu; v1 artık `410 deprecated`) |
 
-| Değişken | Değer | Not |
-|---|---|---|
-| `counterRead` | `https://api.counterapi.dev/v1/doruk-os/downloads` | Görevde istenen servis |
-| `counterUp` | `.../downloads/up` | Artırım |
-| `fallbackRead` | `https://abacus.jasoncameron.dev/get/doruk-os/downloads` | Yedek (gerçek sayaç) |
-| `fallbackUp` | `https://abacus.jasoncameron.dev/hit/doruk-os/downloads` | Yedek artırım |
-| `counterBase` | `5000` | Hiçbir servise ulaşılamazsa gösterilen taban |
-
-**Önemli:** counterapi.dev **v1 artık kullanımdan kaldırıldı** ve `410 deprecated`
-döndürüyor (Aralık 2026'da doğrulandı). Bu yüzden kod sırayla dener:
-`abacus → counterapi v1 → 5.000 taban`. Çalışan servis önce çağrılır ki tarayıcı
-konsolu gereksiz 410 hatasıyla dolmasın. Abacus sayaç anahtarı
-`doruk-os/downloads` olarak **5.000 değeriyle başlatıldı**; ilk ziyaretçi
-tıklamasından itibaren gerçek değer görünür. counterapi.dev'i v2 + ücretsiz
-anahtarla kullanmak isterseniz sırayı değiştirip `fetchJson`'a
-`Authorization: Bearer <token>` başlığını ekleyin.
-
-Davranış: sayfa açılışında sayaç okunur; tüm servisler hata verirse **5.000+** gösterilir.
-"İndir" butonuna basıldığında `up`/`hit` çağrısı yapılır, **oturum başına yalnızca bir kez**
-(`sessionStorage: doruk-counted`). Görünen değer `max(5000, sayaç)` olarak biçimlenir.
-
-Sayaç sıfırlama / seed (abacus yönetim anahtarı yalnızca kurulumda gerekir):
-
-```bash
-curl -X POST "https://abacus.jasoncameron.dev/set/doruk-os/downloads?value=5000&token=<ADMIN_KEY>"
-```
-
-> `/update` uç noktası değeri **ekler**, `/set` mutlak değer yazar. counterapi.dev v2'ye
-> geçmek isterseniz ücretsiz anahtar alıp `Authorization: Bearer <token>` başlığını
-> `fetchJson` çağrısına eklemeniz gerekir; v1 anahtarsızdı.
+Sıra: abacus → counterapi → 10.000 taban. “İndir” tıklaması oturum başına bir kez artırır
+(`sessionStorage: doruk-counted`). Görünen değer `max(10000, sayaç)` ve “10.000+” biçiminde.
+Sayaç yönetimi (seed/sıfırlama) için yönetici anahtarı repoda tutulmaz; liderde.
 
 ## Yorumlar
 
-İki mod var, otomatik seçilir:
+### Demo veri (gömülü)
 
-### A) giscus (gerçek yorumlar, GitHub Discussions)
+`wiki.html` içindeki `window.DORUK_YORUMLAR` dizisi 66 yorum taşır:
 
-`wiki.html` sonundaki yapılandırma bloğu:
+| Kayıt | Yorum |
+|---|---|
+| 2.0 (en yeni) | 19 |
+| 1.0 | 12 |
+| kurulum | 11 |
+| sss | 9 |
+| yol-haritası | 8 |
+| sürüm-dogrulama | 7 |
 
-```html
-<div id="giscusConfig"
-     hidden
-     data-repo="muhammetodosks/doruk-os-site"
-     data-repo-id="REPO_ID_BURAYA"
-     data-category="Yorumlar"
-     data-category-id="CATEGORY_ID_BURAYA"
-     data-mapping="specific"></div>
-```
+Yorumlar farklı isim/takma ad, uzunluk ve tonlarda (kısa tepki, deneyim, soru, teşekkür,
+hafif eleştiri) ve 1–3 “faydalı” oyuyla gelir. Her kayıt kendi anahtarını kullanır:
+`doruk-os/<id>`.
 
-1. Depoda **Settings → General → Features → Discussions** açın.
-2. **Discussions → kategoriler** bölümünde `Yorumlar` adlı bir kategori oluşturun
-   (tip: *Announcements* veya *Open*; yorum yazılabilmesi için kilitli olmamalı).
-3. <https://giscus.app> adresine depo adını yazın; sayfa size `data-repo-id` ve
-   `data-category-id` değerlerini verir.
-4. Bu iki değeri yukarıdaki `data-*` alanlarına yapıştırın.
-5. giscus GitHub App'ini depoya kurun (giscus.app yönlendirir).
+### Filtre
 
-Term eşlemesi `specific` + `data-term="doruk-os/<kayıt-id>"`; yani **her kayıt kendi
-tartışma başlığını** alır (`doruk-os/2-0`, `doruk-os/kurulum`, …). Eski bir kaydın
-kimliğini değiştirirseniz yorumları da yeni başlığa taşımanız gerekir.
+`assets/js/comment-filter.js`; ad ve yorum alanlarına uygulanır.
+Türkçe karakter ve büyük/küçük harf duyarsızdır (`ŞİFRE` = `şifre`).
 
-### B) yerel demo (otomatik yedek)
+- Yönetici/rol: admin, yönetici, moderatör, root, sistem yöneticisi
+- Güvenlik/spam: şifre, hack, exploit, sql, xss, reklam, sponsor, satın al, kumar, bahis, porn
+- Marka/şirket: ubuntu, canonical, microsoft, google, apple, snap, flatpak, gnome, kde, linux
+- Bağlantı: `https?://`, `www.`, çıplak alan adı (`.com/.net/.org/.io/.dev/.tr`)
+- Kısa küfür listesi (amk, orospu, siktir, piç, …)
 
-`repo-id` / `category-id` boş veya `REPO_ID_BURAYA` gibiyse, ya da giscus betiği
-yüklenemezse: ad + yorum + zaman bilgisiyle çalışan, `localStorage` tabanlı yorumlar
-devreye girer. Arayüzde **"Yorumlar (yerel demo)"** rozeti ve açıklama görünür.
-Anahtar: `doruk-yorum-v1:<kayıt-id>`. Yorumlar yalnızca o tarayıcıda kalır.
+`doruk` tek başına yasak değil (marka adı); taklit girişimleri admin/yönetici/moderatör/root
+ile yakalanır. Engellenince alanın altında **“Bu ifade kullanılamaz: &lt;kelime&gt;”** yazar,
+`aria-invalid` işaretlenir ve odak o alana gider. Yorum eklenince `localStorage`
+(`doruk-yorum-v1:<id>`) ve “Yorumlar (yerel demo)” rozeti görünür.
 
-## Wiki'ye kayıt eklemek
+### giscus (gerçek yorumlar)
 
-`data/updates.json` bir dizidir; her nesne:
+`wiki.html` sonundaki `#giscusConfig` alanına `data-repo-id` ve `data-category-id` yazın
+(değerler <https://giscus.app> üzerinden alınır; depoda Discussions ve “Yorumlar”
+kategorisi açık olmalı). Değerler boş/yer tutucuysa ya da giscus yüklenemezse otomatik
+olarak yerel demo moduna düşer. Term eşlemesi `specific` + `doruk-os/<id>`.
 
-```json
-{
-  "id": "2-1",
-  "tarih": "2027-01-15",
-  "baslik": "Doruk OS 2.1",
-  "ozet": "Kısa özet (kartta görünür).",
-  "etiketler": ["2.1", "düzeltme"],
-  "icerik_html": "<p>Serbest HTML. <code>kod</code>, <ul>, <table> kullanılabilir.</p>"
-}
-```
+## Galeri ve ekran görüntüleri
 
-- `id` URL'ye girer: `wiki.html#/kayit/2-1` → yorum anahtarı `doruk-os/2-1`.
-- Sıra korunur; en yeni kaydı en üste koyun.
-- Filtre çipleri `wiki.html` içinde sabittir; yeni bir etiket eklediğinizde bir
-  `<button class="chip" data-filter="...">` de ekleyin.
+Beklenen dosyalar (hepsi `screenshots/` içinde):
 
-## Ekran görüntüleri
+| Dosya | Başlık |
+|---|---|
+| `01-boot.png` | Önyükleme menüsü |
+| `02-gdm.png` | Giriş ekranı |
+| `03-firstboot.png` | İlk açılış |
+| `04-desktop.png` | Masaüstü |
+| `05-magaza.png` | Doruk Mağaza |
+| `06-terminal.png` | Terminal |
+| `07-doruk-info.png` | Hakkında |
 
-`screenshots/01-desktop.png` … `05-kurulum.png` dosyalarını klasöre bırakın; `main.js`
-sayfa açılışında dosyaları yoklar, bulunanları galeriye ve lightbox'a bağlar.
-Dosya yoksa nazik "yakında" kartı kalır. **Sahte/temsilî görsel üretilmez.**
+`main.js` dosyaları yoklar; **olmayan kart hiç oluşturulmaz**. Şu an eski
+`01-desktop.png` yalnızca “İlk açılış” karesi için yedek olarak kullanılır; gerçek
+`03-firstboot.png` gelince o kullanılır. Sahte/temsilî görsel üretilmez.
 
 ## Erişilebilirlik ve hareket
 
-- Semantik başlık hiyerarşisi, `aria-expanded` / `aria-controls` akordeonları,
-  klavye ile tam gezinme, `:focus-visible` altın halka, `skip-link`.
-- Lightbox `<dialog>` + ok tuşları + Esc.
-- `prefers-reduced-motion: reduce` → GSAP animasyonları atlanır, içerik doğrudan görünür,
-  parçacıklar kapanır, CSS geçişleri sıfırlanır.
-- GSAP CDN'e ulaşılamazsa site tam işlevli kalır (içerik gizlenmez).
+- Semantik başlıklar, `aria-expanded/controls`, klavye ile tam gezinme, `:focus-visible`,
+  `skip-link`, `dialog` lightbox (ok tuşları + Esc), form alanlarında `aria-invalid` ve
+  `role="alert"` hata metinleri.
+- Splash açıkken `main` ve `nav` `inert`; “Atla” düğmesi ve Esc/Enter ile çıkış.
+- `prefers-reduced-motion: reduce`: splash hiç gösterilmez, GSAP animasyonları atlanır,
+  içerik doğrudan görünür, parçacıklar kapalı.
+- GSAP CDN'e ulaşılamazsa site tam işlevli kalır (splash 1,2 sn sonra kendini kapatır).
 
 ## Bilinen sınırlar
 
-- ISO ve ekran görüntüleri depoda yok; ikisi de yukarıdaki adımlarla dışarıdan gelir.
-- Yorumlar giscus yapılandırılana kadar yerel demodur (cihaz başına).
-- Sayaç tek bir ücretsiz servise bağlı; servis kapanırsa 5.000+ tabanı gösterilir.
-- `og:image` SVG'dir; X/Twitter ve bazı platformlar SVG kartları göstermez. İstenirse
-  `assets/og-cover.svg` → `assets/og-cover.png` (1200×630) olarak dışa aktarılıp
-  meta etiketleri güncellenmelidir.
+- ISO ve gerçek ekran görüntüleri depoda yok; ikisi de dışarıdan gelir.
+- Yorumlar giscus yapılandırılana kadar yerel demodur (cihaz başına; 200 yorum sınırı).
+- counterapi v1 kullanımdan kaldırıldığı için gerçek sayaç abacus üzerinde; servis kapanırsa
+  10.000+ tabanı gösterilir.
+- `og:image` PNG'dir; X/Twitter önbelleği eski kartı bir süre gösterebilir.
 
 ## Lisans / marka notu
 
