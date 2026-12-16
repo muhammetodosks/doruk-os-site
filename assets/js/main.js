@@ -9,7 +9,7 @@
   /* ---------------- yapılandırma ---------------- */
 
   var SITE = {
-    downloadUrl: 'https://github.com/muhammetodosks/doruk-os-site/releases/latest',
+    downloadUrl: 'indir.html',
     counterRead: 'https://api.counterapi.dev/v1/doruk-os/downloads',
     counterUp: 'https://api.counterapi.dev/v1/doruk-os/downloads/up',
     /* counterapi v1 410 döndürüyor; sıra abacus (gerçek) → counterapi → taban */
@@ -20,7 +20,7 @@
   };
 
   var SHOTS = [
-    { file: '01-boot.png', title: 'Önyükleme menüsü', desc: 'GRUB’da “Doruk OS 2.0 — Dene veya Kur”; hibrit BIOS + UEFI.' },
+    { file: '01-boot.png', title: 'Önyükleme menüsü', desc: 'GRUB’da “Doruk OS 2.1 — Dene veya Kur”; hibrit BIOS + UEFI.' },
     { file: '02-gdm.png', title: 'Giriş ekranı', desc: 'GDM’de Doruk logosu, oturum ve güç seçenekleri.' },
     { file: '03-firstboot.png', fallback: '01-desktop.png', title: 'İlk açılış', desc: 'Doruk OS Karşılama: dil ve saat adımları.' },
     { file: '04-desktop.png', title: 'Masaüstü', desc: 'GNOME 46, stok Yaru teması; özel duvar kâğıdı yok.' },
@@ -429,6 +429,33 @@
       .catch(function () { window.clearTimeout(timer); return imageProbe(src); });
   }
 
+  /* K3 — eğlence açıkken galeri her yüklemede karışır; Sıkıcı modda 01→07 sabit. */
+  function isEglenceActive() {
+    try {
+      if (window.localStorage && window.localStorage.getItem('dorukEglence') === '0') return false;
+    } catch (e) { /* gizli mod / erişim yok: varsayılan açık */ }
+    try {
+      var search = window.location.search || '';
+      if (/(?:^|[?&])eglence=0(?:&|$)/.test(search.replace(/^\?/, ''))) return false;
+      if (window.URLSearchParams) {
+        var p = new window.URLSearchParams(search);
+        if (p.get('eglence') === '0') return false;
+      }
+    } catch (e) { /* konum okunamadı: varsayılan açık */ }
+    return true;
+  }
+
+  function shuffleCards(cards) {
+    var arr = cards.slice();
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
   function resolveShot(shot) {
     var primary = 'screenshots/' + shot.file;
     return probeOne(primary).then(function (ok) {
@@ -466,10 +493,13 @@
           '</div>';
       }
 
-      cards.forEach(function (c, i) {
+      var ordered = isEglenceActive() ? shuffleCards(cards) : cards;
+
+      ordered.forEach(function (c, i) {
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'shot';
+        btn.setAttribute('data-file', c.shot.file);
         btn.setAttribute('data-full', c.src);
         btn.setAttribute('data-title', c.shot.title);
         btn.setAttribute('data-desc', c.shot.desc);

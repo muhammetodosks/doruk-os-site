@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doruk OS — İndir · Doğrula · USB'ye yaz</title>
+<meta name="description" content="Doruk OS ISO'sunu parçalı indirin, sha256 özeti ve bayt sayısıyla doğrulayın, USB'ye yazın. Linux, macOS ve Windows için kopyala-çalıştır komutları.">
+<meta name="theme-color" content="#080a0f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://muhammetodosks.github.io/doruk-os-site/indir.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/download.css">
+<link rel="stylesheet" href="assets/css/eglence.css">
+</head>
+<body>
+<a class="skip-link" href="#main">İçeriğe geç</a>
+
+<header class="nav" id="siteNav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="Doruk OS ana sayfa">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 4.5 29.5 27.5H2.5L16 4.5Z" stroke="#D9A441" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M16 13.5 23.2 26.4H8.8L16 13.5Z" fill="#D9A441" fill-opacity=".85"/>
+        <path d="M3.5 27.5h25" stroke="#F0C674" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <span>Doruk OS</span>
+      <span class="brand__sub" aria-hidden="true" data-bind="version">…</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menüyü aç">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+
+    <ul class="nav__links" id="navLinks">
+      <li><a href="index.html#ozellikler">Özellikler</a></li>
+      <li><a href="index.html#ekranlar">Ekranlar</a></li>
+      <li><a href="indir.html" class="is-active" aria-current="page">İndir</a></li>
+      <li><a href="wiki.html">Wiki</a></li>
+      <li><a href="index.html#sss">SSS</a></li>
+      <li class="nav__cta"><a class="btn btn--gold btn--sm" href="#adim-1">İndir</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================ BAŞLIK + ÖZET ============================ -->
+  <section class="section section--tight dl-hero" aria-labelledby="indirTitle">
+    <div class="wrap">
+      <div class="dl-hero__grid">
+        <div>
+          <p class="eyebrow">İndirme merkezi</p>
+          <h1 id="indirTitle">Doruk OS <span class="gold-text" data-bind="version">…</span> indir.</h1>
+          <p class="lead">
+            Üç adımda tamamlanır: <strong>İndir → Doğrula → USB'ye yaz</strong>. ISO dört parça halinde
+            yayınlanır; parçaları aynı klasöre indirip tek komutla birleştirin, sha256 özetini kendi
+            bilgisayarınızda doğrulayın.
+          </p>
+
+          <ul class="dl-chips" aria-label="Sürüm özeti">
+            <li class="dl-chip"><strong data-bind="sizeHuman">…</strong> <span>(<span data-bind="sizeGiB">…</span>)</span></li>
+            <li class="dl-chip"><strong data-bind="partCount">…</strong> parça</li>
+            <li class="dl-chip"><strong data-bind="version">…</strong> · x86_64</li>
+          </ul>
+
+          <div class="hero__actions">
+            <a class="btn btn--gold" id="downloadPrimary" href="#adim-1" data-download rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              Sürüm sayfasını aç
+            </a>
+            <a class="btn btn--ghost" href="#adim-2">Doğrulama sihirbazı</a>
+            <a class="btn btn--ghost" href="wiki.html#/kayit/kurulum">Kurulum rehberi</a>
+          </div>
+
+          <p class="dl-source-note" id="dataSourceNote" hidden></p>
+        </div>
+
+        <aside class="dl-counter" aria-labelledby="counterTitle">
+          <p class="eyebrow" id="counterTitle">Gerçek sayaç</p>
+          <p class="dl-counter__num" id="releaseDownloadCount" data-release-count>—</p>
+          <p class="dl-counter__label">GitHub sürüm indirmesi <span aria-hidden="true">·</span> parça toplamı</p>
+          <p class="dl-counter__note" id="releaseCountNote">GitHub Releases API'den alınıyor…</p>
+          <p class="dl-counter__hint">
+            Sayı, <code>repos/muhammetodosks/doruk-os-site/releases/tags/&lt;tag&gt;</code> yanıtındaki
+            parça <code>download_count</code> toplamıdır; 10 dakika önbelleklenir. API'ye ulaşılamazsa
+            sürüm sayfası bağlantısı açık kalır.
+          </p>
+          <a class="dl-counter__link" id="releaseLinkCounter" href="https://github.com/muhammetodosks/doruk-os-site/releases" data-release-link rel="noopener">GitHub sürümünü aç <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ ADIMLAYICI ============================ -->
+  <nav class="steps-nav" aria-label="İndirme adımları">
+    <div class="wrap">
+      <ol class="steps">
+        <li class="steps__item">
+          <a class="step" href="#adim-1" data-step-link="adim-1" aria-current="step">
+            <span class="step__num" aria-hidden="true">1</span>
+            <span class="step__body">
+              <span class="step__title">İndir</span>
+              <span class="step__sub"><span data-bind="partCount">…</span> parçayı indir</span>
+            </span>
+          </a>
+        </li>
+        <li class="steps__item">
+          <a class="step" href="#adim-2" data-step-link="adim-2">
+            <span class="step__num" aria-hidden="true">2</span>
+            <span class="step__body">
+              <span class="step__title">Doğrula</span>
+              <span class="step__sub">sha256 + bayt sayısı</span>
+            </span>
+          </a>
+        </li>
+        <li class="steps__item">
+          <a class="step" href="#adim-3" data-step-link="adim-3">
+            <span class="step__num" aria-hidden="true">3</span>
+            <span class="step__body">
+              <span class="step__title">USB'ye yaz</span>
+              <span class="step__sub">Rufus · dd · Ventoy</span>
+            </span>
+          </a>
+        </li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- ============================ ADIM 1: İNDİR ============================ -->
+  <section class="section dl-step-section" id="adim-1" aria-labelledby="adim1Title">
+    <div class="wrap">
+      <div class="dl-step-head">
+        <p class="eyebrow">Adım 1</p>
+        <h2 id="adim1Title">İndir</h2>
+        <p class="lead">
+          Dört parçayı da aynı klasöre indirin. Parça adları sırayı belirler; dosyaları yeniden
+          adlandırmanız gerekmez. Eksik veya yarıda kalan parçayı tek başına yeniden indirebilirsiniz.
+        </p>
+      </div>
+
+      <div class="dl-grid">
+        <article class="dl-card" aria-labelledby="specTitle">
+          <h3 id="specTitle">Sürüm bilgileri</h3>
+          <ul class="specs dl-specs">
+            <li><span class="k">Dosya</span><span class="v mono" data-bind="file">…</span></li>
+            <li><span class="k">Sürüm</span><span class="v" data-bind="version">…</span></li>
+            <li><span class="k">Boyut</span><span class="v"><span data-bind="sizeBytes">…</span> bayt · <span data-bind="sizeHuman">…</span> (<span data-bind="sizeGiB">…</span>)</span></li>
+            <li><span class="k">Parçalar</span><span class="v"><span data-bind="partCount">…</span> parça · <span data-bind="partSize">…</span> / parça</span></li>
+            <li><span class="k">Mimari</span><span class="v">x86_64</span></li>
+            <li><span class="k">Taban</span><span class="v">Ubuntu 24.04.4 LTS</span></li>
+            <li><span class="k">Önyükleme</span><span class="v">Hibrit BIOS + UEFI</span></li>
+          </ul>
+        </article>
+
+        <div class="dl-side">
+          <div class="hash-box">
+            <div class="hash-box__head">
+              <span>sha256 · tam ISO</span>
+              <button class="icon-btn" type="button" data-copy-target="#shaValue" aria-label="sha256 özetini kopyala" title="Kopyala">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              </button>
+            </div>
+            <div class="hash-box__value" id="shaValue" data-bind="sha256">…</div>
+            <div class="hash-box__note">
+              Bu özet, parçalar birleştikten sonra oluşan <code data-bind="file">…</code> dosyasına aittir.
+              2. adımdaki doğrulama sihirbazıyla karşılaştırın.
+            </div>
+          </div>
+
+          <article class="dl-card" aria-labelledby="assetsTitle">
+            <h3 id="assetsTitle">Yardımcı dosyalar</h3>
+            <ul class="dl-assets">
+              <li>
+                <a href="download/SHA256SUMS.txt" data-bind-href="assets.SHA256SUMS" rel="noopener">SHA256SUMS.txt</a>
+                <span>Parça ve tam ISO özet listesi</span>
+              </li>
+              <li>
+                <a href="download/birlestir.sh" data-bind-href="assets.birlestir_sh" rel="noopener">birlestir.sh</a>
+                <span>Linux / macOS birleştirme + doğrulama betiği</span>
+              </li>
+              <li>
+                <a href="download/birlestir.ps1" data-bind-href="assets.birlestir_ps1" rel="noopener">birlestir.ps1</a>
+                <span>Windows PowerShell birleştirme + doğrulama betiği</span>
+              </li>
+              <li>
+                <a href="https://github.com/muhammetodosks/doruk-os-site/releases" data-release-link rel="noopener">GitHub sürümü <span data-bind="release_tag"></span></a>
+                <span>Tüm dosyalar ve release notları</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <article class="dl-card dl-card--table" aria-labelledby="partsTitle">
+        <div class="dl-card__head">
+          <h3 id="partsTitle">Parça tablosu</h3>
+          <a class="btn btn--ghost btn--sm" href="https://github.com/muhammetodosks/doruk-os-site/releases" data-release-link rel="noopener">GitHub'da tüm dosyalar</a>
+        </div>
+        <p class="dl-note">
+          Tablo <code>data/download.json</code> dosyasından üretilir; sayfada elle yazılmış boyut veya
+          özet yoktur. Her parçayı aynı klasöre indirin.
+        </p>
+        <div class="table-wrap">
+          <table class="parts-table">
+            <caption class="sr-only">Doruk OS ISO parçaları, bayt cinsinden boyutları ve indirme bağlantıları</caption>
+            <thead>
+              <tr>
+                <th scope="col">Parça</th>
+                <th scope="col">Boyut</th>
+                <th scope="col">Parça sha256</th>
+                <th scope="col">İndirme</th>
+              </tr>
+            </thead>
+            <tbody id="partsBody">
+              <tr><td colspan="4">Parça listesi yükleniyor…</td></tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Toplam</th>
+                <td data-bind="sizeSummary">…</td>
+                <td colspan="2"><span data-bind="partCount">…</span> parça</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </article>
+
+      <article class="dl-card" aria-labelledby="mergeTitle">
+        <h3 id="mergeTitle">Parçaları birleştir — kopyala-çalıştır</h3>
+        <p class="dl-note">
+          Parçaların bulunduğu klasörde terminali açın ve platformunuza uygun komutu çalıştırın.
+          İsterseniz <code>birlestir.sh</code> veya <code>birlestir.ps1</code> betiğini de kullanabilirsiniz;
+          ikisi de birleştirme sonrası sha256 özetini otomatik doğrular.
+        </p>
+
+        <div class="os-tabs" data-tabs="merge">
+          <div class="os-tabs__list" role="tablist" aria-label="Birleştirme komutu platformu">
+            <button class="os-tab" type="button" role="tab" id="merge-tab-linux" aria-selected="true" aria-controls="merge-panel-linux" tabindex="0">Linux</button>
+            <button class="os-tab" type="button" role="tab" id="merge-tab-macos" aria-selected="false" aria-controls="merge-panel-macos" tabindex="-1">macOS</button>
+            <button class="os-tab" type="button" role="tab" id="merge-tab-windows" aria-selected="false" aria-controls="merge-panel-windows" tabindex="-1">Windows</button>
+          </div>
+
+          <div class="os-panel" role="tabpanel" id="merge-panel-linux" aria-labelledby="merge-tab-linux" tabindex="0">
+            <p class="dl-panel-label">Linux — <code>cat</code> + <code>sha256sum</code></p>
+            <pre><code id="mergeCmdLinux">…</code></pre>
+            <button class="btn btn--ghost btn--sm" type="button" data-copy-target="#mergeCmdLinux">Komutu kopyala</button>
+          </div>
+
+          <div class="os-panel" role="tabpanel" id="merge-panel-macos" aria-labelledby="merge-tab-macos" tabindex="0" hidden>
+            <p class="dl-panel-label">macOS — <code>cat</code> + <code>shasum -a 256</code></p>
+            <pre><code id="mergeCmdMac">…</code></pre>
+            <button class="btn btn--ghost btn--sm" type="button" data-copy-target="#mergeCmdMac">Komutu kopyala</button>
+          </div>
+
+          <div class="os-panel" role="tabpanel" id="merge-panel-windows" aria-labelledby="merge-tab-windows" tabindex="0" hidden>
+            <p class="dl-panel-label">Windows PowerShell — <code>copy /b</code> + <code>Get-FileHash</code></p>
+            <pre><code id="mergeCmdWindows">…</code></pre>
+            <button class="btn btn--ghost btn--sm" type="button" data-copy-target="#mergeCmdWindows">Komutu kopyala</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================ ADIM 2: DOĞRULA ============================ -->
+  <section class="section dl-step-section" id="adim-2" aria-labelledby="adim2Title">
+    <div class="wrap">
+      <div class="dl-step-head">
+        <p class="eyebrow">Adım 2</p>
+        <h2 id="adim2Title">Doğrula</h2>
+        <p class="lead">
+          6,7 GB'lık dosyayı tarayıcıda hash'lemek pratik değil; doğrulamayı kendi bilgisayarınızda
+          tek komutla yapın. Aşağıdaki sihirbaz platformunuza uygun komutu ve beklenen çıktıyı gösterir.
+        </p>
+      </div>
+
+      <article class="dl-card" aria-labelledby="verifyTitle">
+        <h3 id="verifyTitle">Doğrulama sihirbazı</h3>
+        <p class="dl-note">
+          Önce sha256 özetini hesaplayın, ardından dosyanın bayt sayısını kontrol edin. İki değer de
+          aşağıdaki beklenen çıktıyla birebir aynı olmalı.
+        </p>
+
+        <div class="os-tabs" data-tabs="verify">
+          <div class="os-tabs__list" role="tablist" aria-label="Doğrulama komutu platformu">
+            <button class="os-tab" type="button" role="tab" id="verify-tab-linux" aria-selected="true" aria-controls="verify-panel-linux" tabindex="0">Linux</button>
+            <button class="os-tab" type="button" role="tab" id="verify-tab-macos" aria-selected="false" aria-controls="verify-panel-macos" tabindex="-1">macOS</button>
+            <button class="os-tab" type="button" role="tab" id="verify-tab-windows" aria-selected="false" aria-controls="verify-panel-windows" tabindex="-1">Windows</button>
+          </div>
+
+          <div class="os-panel" role="tabpanel" id="verify-panel-linux" aria-labelledby="verify-tab-linux" tabindex="0">
+            <div class="verify-block">
+              <h4>1) sha256 özetini hesapla</h4>
+              <pre><code id="verifyHashLinux">…</code></pre>
+              <button class="btn btn--ghost btn--sm" type="button" data-copy-target="#verifyHashLinux">Komutu kopyala</button>
+            </div>
+            <div class="verify-block">
+              <h4>2) Bayt sayısını kontrol et</h4>
+              <pre><code id="verifySizeLinux">…</code></pre>
+              <button class="btn btn--ghost btn--sm" type="button" data-copy-target="#verifySizeLinux">Komutu kopyala</button>
+            </div>
+            <p class="dl-panel-note">
+              <code>sha256sum</code> çıktısındaki 64 karakterlik özet ile dosya adı arasında iki boşluk bulunur.
+              <code>stat -c '%s'</code> yalnızca bayt sayısını yazar.
+            </p>
+          </div>
+
+          <div class="os-panel" role="tabpanel" id="verify-panel-macos" aria-labelledby="verify-tab-macos" tabindex="0" hidden>
+            <div class="verify-block">
+              <h4>1) sha256 özetini hesapla</h4>
+              <pre><code id="verifyHashMac">…</code></pre>
+              <button class="btn btn--ghost btn--sm" type="button" data-copy-target="#verifyHashMac">Komutu kopyala</button>
+            </div>
+            <div class="verify-block">
+              <h4>2) Bayt sayısını kontrol et</h4>
+              <pre><code id="verifySizeMac">…</code></pre>
+              <button class="btn btn--ghost btn--sm" type="button" data-copy-target="#verifySizeMac">Komutu kopyala</button>
+            </div>
+            <p class="dl-panel-note">
+              macOS'ta <code>sha256sum</code> yerine <code>shasum -a 256</code> kullanılır. <code>stat -f '%z'</code>
+              yalnızca bayt sayısını yazar.
+            </p>
+          </div>
+
+          <div class="os-panel" role="tabpanel" id="verify-panel-windows" aria-labelledby="verify-tab-windows" tabindex="0" hidden>
+            <div class="verify-block">
+              <h4>1) sha256 özetini hesapla</h4>
+              <pre><code id="verifyHashWindows">…</code></pre>
+              <button class="btn btn--ghost btn--sm" type="button" data-copy-target="#verifyHashWindows">Komutu kopyala</button>
+            </div>
+            <div class="verify-block">
+              <h4>2) Bayt sayısını kontrol et</h4>
+              <pre><code id="verifySizeWindows">…</code></pre>
+              <button class="btn btn--ghost btn--sm" type="button" data-copy-target="#verifySizeWindows">Komutu kopyala</button>
+            </div>
+            <p class="dl-panel-note">
+              Windows PowerShell'de <code>Get-FileHash</code> özeti büyük harfle döndürebilir;
+              <code>.Hash.ToLower()</code> beklenen değerle karşılaştırmayı kolaylaştırır.
+              <code>(Get-Item).Length</code> bayt cinsinden boyuttur.
+            </p>
+          </div>
+        </div>
+
+        <div class="expected-box" aria-labelledby="expectedTitle">
+          <h4 id="expectedTitle">Beklenen çıktı</h4>
+          <p class="expected-box__label">sha256 — 64 karakter, birebir aynı olmalı:</p>
+          <div class="hash-box__value" id="expectedSha" data-bind="sha256">…</div>
+          <button class="btn btn--ghost btn--sm" type="button" data-copy-target="#expectedSha">Beklenen sha256'yı kopyala</button>
+
+          <p class="expected-box__label">Bayt sayısı — dosyanın boyutu:</p>
+          <div class="expected-box__bytes" id="expectedBytes" data-bind="sizeBytes">…</div>
+          <button class="btn btn--ghost btn--sm" type="button" data-copy-target="#expectedBytes">Beklenen bayt sayısını kopyala</button>
+          <p class="expected-box__note">
+            <span data-bind="sizeSummary">…</span>
+            <span aria-hidden="true">·</span>
+            <code data-bind="file">…</code>
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================ ADIM 3: USB'YE YAZ ============================ -->
+  <section class="section dl-step-section" id="adim-3" aria-labelledby="adim3Title">
+    <div class="wrap">
+      <div class="dl-step-head">
+        <p class="eyebrow">Adım 3</p>
+        <h2 id="adim3Title">USB'ye yaz</h2>
+        <p class="lead">
+          Birleştirilmiş <code data-bind="file">…</code> dosyasını 8 GB veya daha büyük bir USB belleğe
+          yazın. Yazma işlemi USB'deki tüm verileri siler; hedef diski iki kez kontrol edin.
+        </p>
+      </div>
+
+      <div class="usb-grid">
+        <article class="dl-card usb-card" aria-labelledby="usbWinTitle">
+          <span class="usb-card__badge">Windows</span>
+          <h3 id="usbWinTitle">Rufus (DD modu) veya Ventoy</h3>
+          <ul class="usb-list">
+            <li><strong>Rufus:</strong> Aygıt olarak USB'yi seçin, önyükleme seçiminde ISO'yu gösterin, <em>DD imajı</em> modunu seçin ve Başlat'a basın.</li>
+            <li><strong>Ventoy:</strong> USB'yi Ventoy ile biçimlendirdikten sonra birleştirilmiş ISO'yu USB'ye olduğu gibi kopyalayın.</li>
+            <li>Parça dosyalarını değil, birleştirilmiş tek ISO'yu yazın.</li>
+          </ul>
+        </article>
+
+        <article class="dl-card usb-card" aria-labelledby="usbLinuxTitle">
+          <span class="usb-card__badge">Linux</span>
+          <h3 id="usbLinuxTitle">dd veya Ventoy</h3>
+          <p class="usb-list">
+            Önce USB'nin hedef adını öğrenin (<code>lsblk</code>). Dosyanın bulunduğu klasörde:
+          </p>
+          <pre><code id="ddCmdLinux">…</code></pre>
+          <button class="btn btn--ghost btn--sm" type="button" data-copy-target="#ddCmdLinux">Komutu kopyala</button>
+          <p class="dl-panel-note">Ventoy kullanıyorsanız birleştirilmiş ISO'yu USB'ye kopyalamanız yeterlidir.</p>
+        </article>
+
+        <article class="dl-card usb-card" aria-labelledby="usbMacTitle">
+          <span class="usb-card__badge">macOS</span>
+          <h3 id="usbMacTitle">diskutil + dd</h3>
+          <p class="usb-list">
+            Önce <code>diskutil list</code> ile USB diskinizi bulun (ör. <code>/dev/rdisk4</code> gibi ham aygıt).
+          </p>
+          <pre><code id="ddCmdMac">…</code></pre>
+          <button class="btn btn--ghost btn--sm" type="button" data-copy-target="#ddCmdMac">Komutu kopyala</button>
+          <p class="dl-panel-note">Yazma tamamlanınca <code>diskutil eject</code> ile USB'yi güvenle çıkarın.</p>
+        </article>
+      </div>
+
+      <div class="dl-warnings">
+        <div class="dl-warning" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 4h.01"/><path d="M10.3 3.9 1.8 18.5A2 2 0 0 0 3.5 21.5h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+          <div>
+            <strong>dd uyarısı:</strong> <code>/dev/sdX</code> yanlış diske yazarsanız o diskin tüm verileri silinir.
+            USB'nin adını <code>lsblk</code> (Linux) veya <code>diskutil list</code> (macOS) ile doğrulayın.
+          </div>
+        </div>
+        <div class="dl-warning dl-warning--info" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <div>
+            <strong>Ventoy ve Secure Boot notu:</strong> Ventoy ISO'yu olduğu gibi kopyalar; bazı makinelerde
+            Secure Boot açıkken imzasız çekirdek uyarısı çıkabilir. Kurulumdan önce BIOS'tan Secure Boot'u
+            kapatmanız gerekebilir. Ayrıntılar için <a href="wiki.html#/kayit/kurulum">Kurulum rehberi</a>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="index.html">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 4.5 29.5 27.5H2.5L16 4.5Z" stroke="#D9A441" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M16 13.5 23.2 26.4H8.8L16 13.5Z" fill="#D9A441" fill-opacity=".85"/>
+            <path d="M3.5 27.5h25" stroke="#F0C674" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <span>Doruk OS</span>
+        </a>
+        <p>Ubuntu 24.04.4 LTS tabanlı, ücretsiz masaüstü işletim sistemi. Stok GNOME görünümü, kendi derin katman servisleri.</p>
+        <p class="footer__eglence-row">
+          <button class="btn btn--ghost btn--sm" type="button" data-eglence-toggle aria-pressed="false" title="Kötü özellikleri (üçlü onay kapısı, ipucu balonu) sustur">Sıkıcı mod</button>
+          <a href="wiki.html#/kayit/kotu-ozellikler">Kötü özellikler</a>
+        </p>
+      </div>
+
+      <div>
+        <h4>Ürün</h4>
+        <ul>
+          <li><a href="index.html#ozellikler">Özellikler</a></li>
+          <li><a href="index.html#ekranlar">Ekran görüntüleri</a></li>
+          <li><a href="indir.html">İndirme</a></li>
+          <li><a href="index.html#sss">SSS</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Kaynaklar</h4>
+        <ul>
+          <li><a href="wiki.html#/kayit/kurulum">Kurulum rehberi</a></li>
+          <li><a href="wiki.html#/kayit/surum-dogrulama">sha256 doğrulama</a></li>
+          <li><a href="download/SHA256SUMS.txt" data-bind-href="assets.SHA256SUMS" rel="noopener">SHA256SUMS.txt</a></li>
+          <li><a href="https://github.com/muhammetodosks/doruk-os-site/releases" data-release-link rel="noopener">GitHub Releases</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Proje</h4>
+        <ul>
+          <li><a href="https://github.com/muhammetodosks/doruk-os-site" rel="noopener">GitHub deposu</a></li>
+          <li><a href="https://github.com/muhammetodosks/doruk-os-site/issues" rel="noopener">Hata bildir</a></li>
+          <li><a href="https://github.com/muhammetodosks/doruk-os-site/discussions" rel="noopener">Tartışmalar</a></li>
+          <li><a href="404.html">Sayfa bulunamadı?</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 Doruk OS · site v<span data-bind="version">…</span> · ücretsiz, garanti yok, kaynak açık</span>
+      <span class="mono">Doruk OS <span data-bind="version">…</span> · sha256 <span data-bind="shaShort">…</span> · <span data-bind="sizeBytes">…</span> bayt</span>
+    </div>
+  </div>
+</footer>
+
+<!-- K2: üçlü "Emin misin?" kapısı (eglence aktifken [data-download] tıklamalarında) -->
+<div class="confirm-gate" id="confirmGate" hidden>
+  <div class="confirm-gate__backdrop" data-gate-cancel></div>
+  <div class="confirm-gate__dialog" role="dialog" aria-modal="true" aria-labelledby="confirmGateTitle" aria-describedby="confirmGateDesc" tabindex="-1">
+    <p class="eyebrow" id="confirmGateStep">Onay 1 / 3</p>
+    <h2 id="confirmGateTitle">İndirmek istiyor musunuz?</h2>
+    <p class="lead" id="confirmGateDesc">Doruk OS ISO'su GitHub Releases'ten indirilecek.</p>
+    <div class="confirm-gate__actions">
+      <button class="btn btn--gold" type="button" id="confirmGateYes" data-gate-confirm>Evet, devam</button>
+      <button class="btn btn--ghost" type="button" data-gate-cancel>Vazgeç</button>
+    </div>
+    <p class="confirm-gate__hint">
+      Üç onayı da verirseniz gerçek indirme adresine gidilir. <a href="?eglence=0">Sıkıcı moda geç</a>
+      ile bu kapı kapanır.
+    </p>
+    <p class="sr-only" id="confirmGateLive" role="status" aria-live="assertive" aria-atomic="true"></p>
+  </div>
+</div>
+
+<p class="sr-only" id="copyLive" role="status" aria-live="polite" aria-atomic="true"></p>
+<p class="sr-only" id="tabLive" role="status" aria-live="polite" aria-atomic="true"></p>
+<p class="sr-only" id="countLive" role="status" aria-live="polite" aria-atomic="true"></p>
+
+<script src="assets/js/eglence.js" defer></script>
+<script src="assets/js/download.js" defer></script>
+</body>
+</html>

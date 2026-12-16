@@ -1,0 +1,10 @@
+# Doruk OS 2.1 — SHA256SUMS
+# ISO: doruk-os-2.1-amd64.iso (6738149376 bayt)
+# Doğrulama (parçalar + ISO aynı klasörde): sha256sum -c SHA256SUMS.txt
+# Yalnız parçalar (release klasöründe): grep "\.part-" SHA256SUMS.txt | sha256sum -c -
+#
+0b93181c69f77b6a07c7671fc48b927a5cec5c8cf41755b719f04aaaefe7123d  doruk-os-2.1-amd64.iso
+324b4f323cb3956b1401ebfbf345e0c2450dda3bf0f01655b10eb8d21b5daee9  doruk-os-2.1-amd64.iso.part-01
+03a41963a6a420c1e084df461d0453132bc5fb20a6c323f21a2b29ffca44f71d  doruk-os-2.1-amd64.iso.part-02
+6ffe0e01707eaf1baaa2eb79f24a4e2dd5e8523db819d1bda043a0fd3abc6726  doruk-os-2.1-amd64.iso.part-03
+c92a29d1474f1729e1edbcbc65999f951e0a60b882cf41e911bdae9b27f5f138  doruk-os-2.1-amd64.iso.part-04

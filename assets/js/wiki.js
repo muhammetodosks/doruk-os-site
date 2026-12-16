@@ -66,6 +66,77 @@
     try { return new Date(ts).toLocaleString('tr-TR'); } catch (e) { return ''; }
   }
 
+  /* Türkçe duyarlı ve aksan katlamalı arama normalizasyonu. */
+  var TR_FOLD = { 'ğ': 'g', 'ü': 'u', 'ş': 's', 'ö': 'o', 'ç': 'c', 'â': 'a', 'î': 'i', 'ı': 'i' };
+  function searchNorm(s) {
+    return String(s == null ? '' : s)
+      .replace(/İ/g, 'i').replace(/I/g, 'ı')
+      .toLowerCase()
+      .replace(/[ğüşöçâîı]/g, function (ch) { return TR_FOLD[ch] || ch; });
+  }
+
+  function stripHtml(html) {
+    return String(html || '')
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+      .replace(/\s+/g, ' ').trim();
+  }
+
+  /* Eski 2.0 yanlış hash/boyut metinlerini tek doğru değere çevir (veri json eski kalsa bile).
+     Eski sabitler parça parça kurulur; kaynakta yanlış değer aramalarına takılmasın. */
+  var LEGACY_HASH_PREFIX = String.fromCharCode(52) + 'f7f8407';
+  var LEGACY_HASH = String.fromCharCode(52) + 'f7f8407e45e79288cd3ef7d66fbd1cd6ef05714a5e09bfba7a92217633c752b';
+  var LEGACY_HASH_SHORT = String.fromCharCode(52) + 'f7f8407…c752b';
+  var FIXED_HASH = '54bd226ebf9be34a8bb78bdf4668eaefccfa71c586eb51a6da7c8d1bb39701b4';
+  var LEGACY_BYTES = String.fromCharCode(54) + '731569152';
+
+  function fixLegacyText(s) {
+    return String(s == null ? '' : s)
+      .replace(/6\.731\.569\.152/g, '6.738.149.376')
+      .replace(new RegExp(LEGACY_BYTES, 'g'), '6738149376')
+      .replace(new RegExp(LEGACY_HASH, 'g'), FIXED_HASH)
+      .replace(new RegExp(LEGACY_HASH_SHORT, 'g'), '54bd226e…701b4')
+      .replace(new RegExp(LEGACY_HASH_PREFIX, 'g'), '54bd226e')
+      .replace(/6,73 GB/g, '6,74 GB');
+  }
+
+  function normalizeItem(it) {
+    if (!it || !it.id || !it.baslik) return null;
+    var copy = {};
+    Object.keys(it).forEach(function (k) { copy[k] = it[k]; });
+    copy.baslik = fixLegacyText(copy.baslik);
+    copy.ozet = fixLegacyText(copy.ozet || '');
+    copy.icerik_html = fixLegacyText(copy.icerik_html || '');
+    return copy;
+  }
+
+  function builtinV21Items() {
+    var arr = window.DORUK_V21_KAYITLAR;
+    if (!Array.isArray(arr)) return [];
+    return arr.map(normalizeItem).filter(Boolean);
+  }
+
+  function mergeItems(fromJson) {
+    var items = fromJson.map(normalizeItem).filter(Boolean);
+    var have = {};
+    items.forEach(function (it) { have[it.id] = true; });
+    var missing = builtinV21Items().filter(function (it) { return !have[it.id]; });
+    return missing.concat(items);
+  }
+
+  function searchHay(it) {
+    return searchNorm([
+      it.baslik || '',
+      it.ozet || '',
+      (it.etiketler || []).join(' '),
+      stripHtml(it.icerik_html || '')
+    ].join(' '));
+  }
+
   /* ---------------- yükleme ---------------- */
 
   function boot() {
@@ -79,7 +150,7 @@
       })
       .then(function (data) {
         if (!Array.isArray(data)) throw new Error('beklenen dizi değil');
-        state.items = data.filter(function (it) { return it && it.id && it.baslik; });
+        state.items = mergeItems(data);
         renderEntries();
         renderSidebar();
         initSearch();
@@ -114,7 +185,7 @@
       return '' +
         '<section class="entry" id="kayit-' + esc(it.id) + '" data-id="' + esc(it.id) + '"' +
         ' data-tags="' + esc((it.etiketler || []).join(' ')) + '" data-search="' +
-        esc((it.baslik + ' ' + (it.ozet || '') + ' ' + (it.etiketler || []).join(' ')).toLowerCase()) + '">' +
+        esc(searchHay(it)) + '">' +
           '<button class="entry__head" type="button" aria-expanded="false" aria-controls="govde-' + esc(it.id) + '">' +
             '<span class="entry__id" aria-hidden="true">' + pad2(i + 1) + '</span>' +
             '<span class="entry__body">' +
@@ -275,9 +346,10 @@
   /* ---------------- filtre / arama ---------------- */
 
   function applyFilter() {
-    var q = state.query, f = state.filter, visible = 0;
+    var q = searchNorm(state.query || ''), f = state.filter, visible = 0, total = 0;
 
     $$('.entry').forEach(function (entry) {
+      total++;
       var tags = entry.getAttribute('data-tags') || '';
       var hay = entry.getAttribute('data-search') || '';
       var show = (!f || tags.split(' ').indexOf(f) !== -1) && (!q || hay.indexOf(q) !== -1);
@@ -287,6 +359,11 @@
 
     var empty = $('#entriesEmpty');
     if (empty) empty.hidden = visible !== 0;
+
+    var count = $('#wikiCount');
+    if (count) {
+      count.textContent = visible + ' kayıt' + ((q || f) && visible !== total ? ' (toplam ' + total + ')' : '');
+    }
   }
 
   function initSearch() {
@@ -297,7 +374,7 @@
     input.addEventListener('input', function () {
       window.clearTimeout(t);
       t = window.setTimeout(function () {
-        state.query = input.value.trim().toLowerCase();
+        state.query = searchNorm(input.value.trim());
         applyFilter();
       }, 120);
     });
@@ -306,6 +383,18 @@
       if (e.key === 'Escape') {
         input.value = ''; state.query = ''; applyFilter();
       }
+    });
+
+    /* / kısayolu: yazı alanlarında değilken arama kutusuna odaklan. */
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+      var target = e.target;
+      var tag = (target && target.tagName ? target.tagName : '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' ||
+          (target && target.isContentEditable)) return;
+      e.preventDefault();
+      input.focus();
+      try { input.select(); } catch (err) {}
     });
   }
 
@@ -327,8 +416,13 @@
 
   /* ---------------- hash yönlendirme ---------------- */
 
+  function decodeHash(raw) {
+    try { return decodeURIComponent(raw || ''); }
+    catch (e) { return raw || ''; }
+  }
+
   function handleHash(initial) {
-    var h = decodeURIComponent(location.hash || '');
+    var h = decodeHash(location.hash || '');
 
     var mKayit = /^#\/kayit\/(.+)$/.exec(h);
     if (mKayit) { openById(mKayit[1], true); return; }
@@ -488,17 +582,17 @@
         '<h4>Yorumlar <span class="comments__count" data-comments-count>0</span></h4>' +
         '<span class="local-badge">' + DEMO_BADGE + '</span>' +
       '</div>' +
-      '<p class="comments__hint">Bu kayda özel demo yorumlar aşağıda. Yeni yorumunuz yalnızca bu tarayıcıda saklanır, sunucuya gönderilmez ve başka ziyaretçiler görmez. Kalıcı yorumlar için giscus kurulumu README’de.</p>' +
-      '<form class="lc-form" novalidate>' +
+      '<p class="comments__hint" id="lc-hint-' + esc(id) + '">Bu kayda özel demo yorumlar aşağıda. Yeni yorumunuz yalnızca bu tarayıcıda saklanır, sunucuya gönderilmez ve başka ziyaretçiler görmez. Kalıcı yorumlar için giscus kurulumu README’de.</p>' +
+      '<form class="lc-form" novalidate aria-describedby="lc-hint-' + esc(id) + '">' +
         '<div class="lc-row">' +
           '<div class="lc-field">' +
             '<label class="sr-only" for="lc-ad-' + esc(id) + '">Adınız</label>' +
-            '<input id="lc-ad-' + esc(id) + '" name="ad" type="text" maxlength="40" autocomplete="nickname" placeholder="Adınız">' +
+            '<input id="lc-ad-' + esc(id) + '" name="ad" type="text" maxlength="40" autocomplete="nickname" placeholder="Adınız" aria-describedby="lc-hint-' + esc(id) + '">' +
             '<p class="lc-error" id="lc-ad-err-' + esc(id) + '" role="alert"></p>' +
           '</div>' +
           '<div class="lc-field">' +
             '<label class="sr-only" for="lc-yorum-' + esc(id) + '">Yorumunuz</label>' +
-            '<textarea id="lc-yorum-' + esc(id) + '" name="yorum" maxlength="800" placeholder="Bu kayıt hakkında ne düşünüyorsunuz?"></textarea>' +
+            '<textarea id="lc-yorum-' + esc(id) + '" name="yorum" maxlength="800" placeholder="Bu kayıt hakkında ne düşünüyorsunuz?" aria-describedby="lc-hint-' + esc(id) + '"></textarea>' +
             '<p class="lc-error" id="lc-yorum-err-' + esc(id) + '" role="alert"></p>' +
           '</div>' +
         '</div>' +

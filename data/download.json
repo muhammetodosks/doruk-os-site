@@ -1,0 +1,41 @@
+{
+  "version": "2.1",
+  "file": "doruk-os-2.1-amd64.iso",
+  "size_bytes": 6738149376,
+  "size_human": "6,74 GB",
+  "sha256": "0b93181c69f77b6a07c7671fc48b927a5cec5c8cf41755b719f04aaaefe7123d",
+  "release_tag": "v2.1",
+  "release_url": "https://github.com/muhammetodosks/doruk-os-site/releases/tag/v2.1",
+  "part_size_limit_mb": 1700,
+  "parts": [
+    {
+      "name": "doruk-os-2.1-amd64.iso.part-01",
+      "bytes": 1684537344,
+      "sha256": "324b4f323cb3956b1401ebfbf345e0c2450dda3bf0f01655b10eb8d21b5daee9",
+      "url": "https://github.com/muhammetodosks/doruk-os-site/releases/download/v2.1/doruk-os-2.1-amd64.iso.part-01"
+    },
+    {
+      "name": "doruk-os-2.1-amd64.iso.part-02",
+      "bytes": 1684537344,
+      "sha256": "03a41963a6a420c1e084df461d0453132bc5fb20a6c323f21a2b29ffca44f71d",
+      "url": "https://github.com/muhammetodosks/doruk-os-site/releases/download/v2.1/doruk-os-2.1-amd64.iso.part-02"
+    },
+    {
+      "name": "doruk-os-2.1-amd64.iso.part-03",
+      "bytes": 1684537344,
+      "sha256": "6ffe0e01707eaf1baaa2eb79f24a4e2dd5e8523db819d1bda043a0fd3abc6726",
+      "url": "https://github.com/muhammetodosks/doruk-os-site/releases/download/v2.1/doruk-os-2.1-amd64.iso.part-03"
+    },
+    {
+      "name": "doruk-os-2.1-amd64.iso.part-04",
+      "bytes": 1684537344,
+      "sha256": "c92a29d1474f1729e1edbcbc65999f951e0a60b882cf41e911bdae9b27f5f138",
+      "url": "https://github.com/muhammetodosks/doruk-os-site/releases/download/v2.1/doruk-os-2.1-amd64.iso.part-04"
+    }
+  ],
+  "assets": {
+    "SHA256SUMS": "https://github.com/muhammetodosks/doruk-os-site/releases/download/v2.1/SHA256SUMS.txt",
+    "birlestir_sh": "https://github.com/muhammetodosks/doruk-os-site/releases/download/v2.1/birlestir.sh",
+    "birlestir_ps1": "https://github.com/muhammetodosks/doruk-os-site/releases/download/v2.1/birlestir.ps1"
+  }
+}

@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sayfa bulunamadı — Doruk OS</title>
-<meta name="description" content="Aradığınız sayfa Doruk OS sitesinde bulunamadı.">
+<meta name="description" content="Aradığınız sayfa Doruk OS 2.1 sitesinde bulunamadı.">
 <meta name="theme-color" content="#080a0f">
+<meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -23,26 +24,27 @@
       </svg>
       <span>Doruk OS</span>
     </a>
-    <div style="display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end">
+    <nav class="notfound__nav" aria-label="Hızlı bağlantılar">
       <a class="btn btn--ghost btn--sm" href="index.html">Ana sayfa</a>
       <a class="btn btn--ghost btn--sm" href="wiki.html">Wiki</a>
-      <a class="btn btn--gold btn--sm" href="index.html#indir">İndir</a>
-    </div>
+      <a class="btn btn--gold btn--sm" href="indir.html">İndir</a>
+    </nav>
   </div>
 </header>
 
 <main id="main" class="wrap">
   <div class="notfound">
     <div class="notfound__code" aria-hidden="true">404</div>
-    <h1 style="font-size:clamp(1.6rem,3vw,2.3rem)">Bu zirvede böyle bir yol yok.</h1>
+    <h1 class="notfound__title">Bu zirvede böyle bir yol yok.</h1>
     <p>
-      Adres yanlış yazılmış veya sayfa taşınmış olabilir. Wiki'deki kayıtlar
-      <code>wiki.html#/kayit/…</code> biçiminde yaşar; ana sayfadan da her bölüme ulaşabilirsiniz.
+      Adres yanlış yazılmış veya sayfa taşınmış olabilir. Doruk OS 2.1 wiki'sindeki kayıtlar
+      <code>wiki.html#/kayit/…</code> biçiminde yaşar; indirme adımlarına
+      <a href="indir.html">indir.html</a> üzerinden, güncel bilgilere ana sayfadan da ulaşabilirsiniz.
     </p>
-    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+    <div class="notfound__actions">
       <a class="btn btn--gold" href="index.html">Ana sayfaya dön</a>
+      <a class="btn btn--ghost" href="indir.html">İndirme merkezini aç</a>
       <a class="btn btn--ghost" href="wiki.html">Wiki'yi aç</a>
-      <a class="btn btn--ghost" href="index.html#indir">İndirme bölümü</a>
     </div>
   </div>
 </main>
@@ -50,8 +52,8 @@
 <footer class="footer">
   <div class="wrap">
     <div class="footer__bottom" style="margin-top:0;border-top:0">
-      <span>© 2026 Doruk OS · site v2.0</span>
-      <span class="mono">Doruk OS 2.0 · sha256 4f7f8407…c752b</span>
+      <span>© 2026 Doruk OS · site v2.1</span>
+      <span class="mono">Doruk OS 2.1 · güncel boyut ve sha256 indir.html'de</span>
     </div>
   </div>
 </footer>

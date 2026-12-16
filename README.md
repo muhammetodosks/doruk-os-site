@@ -94,9 +94,10 @@ gh api -X POST repos/muhammetodosks/doruk-os-site/pages \
 
 ### ISO bağlantısı
 
-`assets/js/main.js` → `SITE.downloadUrl` tüm “İndir” butonlarını besler (şu an Releases).
-ISO 6,73 GB olduğundan depoya/Pages'e konamaz: Releases (2 GB limiti → `split -b 1900M`)
-veya harici mirror + doğrudan dosya URL'si.
+`assets/js/main.js` → `SITE.downloadUrl` tüm “İndir” butonlarını besler (`indir.html`).
+ISO 6,74 GB olduğundan depoya/Pages'e konamaz: GitHub Releases `v2.1` altında 1700 MiB
+sınırıyla 4 parça (`doruk-os-2.1-amd64.iso.part-01..04`) olarak yayınlanır.
+Tek doğruluk kaynağı `data/download.json`; parça/boyut/sha256 değerleri oradan gelir.
 
 ## İndirme sayacı
 

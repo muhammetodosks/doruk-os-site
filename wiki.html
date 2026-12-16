@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wiki — Doruk OS 2.0 sürüm notları, kurulum ve SSS</title>
-<meta name="description" content="Doruk OS güncelleme kayıtları: 2.0 ve 1.0 sürüm notları, USB kurulum rehberi, sık sorulan sorular, sha256 doğrulama ve 3.0 yol haritası. Her kaydın altında yorumlar.">
+<title>Wiki — Doruk OS 2.1 sürüm notları, kurulum ve SSS</title>
+<meta name="description" content="Doruk OS güncelleme kayıtları: 2.1 ve 2.0 sürüm notları, kötü özellikler ve kapatma yolları, 4 parçalı indirme, USB kurulum rehberi, sık sorulan sorular, sha256 doğrulama ve 3.0 yol haritası. Her kaydın altında yorumlar.">
 <meta name="theme-color" content="#080a0f">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://muhammetodosks.github.io/doruk-os-site/wiki.html">
@@ -12,21 +12,22 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Doruk OS">
 <meta property="og:locale" content="tr_TR">
-<meta property="og:title" content="Doruk OS Wiki — sürüm notları ve rehberler">
-<meta property="og:description" content="2.0 ve 1.0 sürüm notları, kurulum rehberi, SSS, sha256 doğrulama, 3.0 yol haritası.">
+<meta property="og:title" content="Doruk OS Wiki — 2.1 sürüm notları ve rehberler">
+<meta property="og:description" content="2.1 ve 2.0 sürüm notları, kötü özellikler, 4 parçalı indirme, kurulum rehberi, SSS, sha256 doğrulama, 3.0 yol haritası.">
 <meta property="og:url" content="https://muhammetodosks.github.io/doruk-os-site/wiki.html">
 <meta property="og:image" content="https://muhammetodosks.github.io/doruk-os-site/assets/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Doruk OS Wiki — sürüm notları ve rehberler">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Doruk OS Wiki — sürüm notları ve rehberler">
-<meta name="twitter:description" content="2.0 ve 1.0 sürüm notları, kurulum rehberi, SSS, sha256 doğrulama, 3.0 yol haritası.">
+<meta name="twitter:title" content="Doruk OS Wiki — 2.1 sürüm notları ve rehberler">
+<meta name="twitter:description" content="2.1 ve 2.0 sürüm notları, kötü özellikler, 4 parçalı indirme, kurulum rehberi, SSS, sha256 doğrulama, 3.0 yol haritası.">
 <meta name="twitter:image" content="https://muhammetodosks.github.io/doruk-os-site/assets/og-cover.png">
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/eglence.css">
 </head>
 <body>
 <a class="skip-link" href="#wikiMain">İçeriğe geç</a>
@@ -40,7 +41,7 @@
         <path d="M3.5 27.5h25" stroke="#F0C674" stroke-width="1.7" stroke-linecap="round"/>
       </svg>
       <span>Doruk OS</span>
-      <span class="brand__sub" aria-hidden="true">2.0</span>
+      <span class="brand__sub" aria-hidden="true">2.1</span>
     </a>
 
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menüyü aç">
@@ -53,7 +54,7 @@
       <li><a href="index.html#indir">İndir</a></li>
       <li><a href="wiki.html" aria-current="page">Wiki</a></li>
       <li><a href="index.html#sss">SSS</a></li>
-      <li class="nav__cta"><a class="btn btn--gold btn--sm" href="index.html#indir" data-download>İndir</a></li>
+      <li class="nav__cta"><a class="btn btn--gold btn--sm" href="indir.html">İndir</a></li>
     </ul>
   </div>
 </header>
@@ -75,11 +76,15 @@
       <div class="side-search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <label class="sr-only" for="wikiSearch">Kayıtlarda ara</label>
-        <input id="wikiSearch" type="search" placeholder="Ara: kurulum, tema, sha256…" autocomplete="off">
+        <input id="wikiSearch" type="search" placeholder="Ara: kurulum, tema, sha256… (/)" autocomplete="off" aria-keyshortcuts="/" aria-describedby="wikiSearchHint">
+        <span id="wikiSearchHint" class="sr-only">Aramaya odaklanmak için eğik çizgi (/) tuşuna basın. Sonuçlar yazdıkça listelenir.</span>
       </div>
+
+      <p id="wikiCount" class="search-status" role="status" aria-live="polite" aria-atomic="true" style="margin:0 0 10px;font-size:.82rem;color:var(--text-faint)">Kayıtlar yükleniyor…</p>
 
       <div class="chips" role="group" aria-label="Etikete göre filtrele">
         <button class="chip" type="button" data-filter="" aria-pressed="true">Tümü</button>
+        <button class="chip" type="button" data-filter="2.1" aria-pressed="false">2.1</button>
         <button class="chip" type="button" data-filter="2.0" aria-pressed="false">2.0</button>
         <button class="chip" type="button" data-filter="1.0" aria-pressed="false">1.0</button>
         <button class="chip" type="button" data-filter="rehber" aria-pressed="false">Rehber</button>
@@ -142,18 +147,21 @@
       </div>
 
       <div>
-        <h4>Ürün</h4>
+        <h3>Ürün</h3>
         <ul>
           <li><a href="index.html#ozellikler">Özellikler</a></li>
           <li><a href="index.html#ekranlar">Ekran görüntüleri</a></li>
-          <li><a href="index.html#indir">İndirme</a></li>
+          <li><a href="indir.html">İndirme merkezi (4 parça)</a></li>
           <li><a href="index.html#sss">SSS</a></li>
         </ul>
       </div>
 
       <div>
-        <h4>Wiki</h4>
+        <h3>Wiki</h3>
         <ul>
+          <li><a href="wiki.html#/kayit/yenilikler-2-1">2.1 yenilikleri (I1–I16)</a></li>
+          <li><a href="wiki.html#/kayit/indirme-2-1">2.1 indirme — 4 parça</a></li>
+          <li><a href="wiki.html#/kayit/kotu-ozellikler">Kötü özellikler ve kapatma</a></li>
           <li><a href="wiki.html#/kayit/2-0">2.0 sürüm notları</a></li>
           <li><a href="wiki.html#/kayit/1-0">1.0 sürüm notları</a></li>
           <li><a href="wiki.html#/kayit/kurulum">Kurulum rehberi</a></li>
@@ -162,7 +170,7 @@
       </div>
 
       <div>
-        <h4>Proje</h4>
+        <h3>Proje</h3>
         <ul>
           <li><a href="https://github.com/muhammetodosks/doruk-os-site" rel="noopener">GitHub deposu</a></li>
           <li><a href="https://github.com/muhammetodosks/doruk-os-site/issues" rel="noopener">Hata bildir</a></li>
@@ -173,8 +181,9 @@
     </div>
 
     <div class="footer__bottom">
-      <span>© 2026 Doruk OS · site v2.0 · ücretsiz, garanti yok, kaynak açık</span>
-      <span class="mono">Doruk OS 2.0 · sha256 4f7f8407…c752b · 6.731.569.152 bayt</span>
+      <span>© 2026 Doruk OS · site v2.1 · ücretsiz, garanti yok, kaynak açık</span>
+      <span class="mono">Doruk OS 2.1 · güncel imaj: 6.738.149.376 bayt (6,74 GB) · sha256 0b93181c…e7123d</span>
+      <button type="button" class="footer__boring" data-eglence-toggle aria-pressed="false" title="Şakalı web özelliklerini kapat — yalnız bu tarayıcıda">Sıkıcı mod</button>
     </div>
   </div>
 </footer>
@@ -270,11 +279,56 @@ window.DORUK_YORUMLAR = {
     { "ad": "Cem", "metin": "Boyutun bayt cinsinden yazılması işime yaradı; indirme tamam mı diye kontrol ettim.", "ts": "2026-12-06T14:55:00", "faydali": 1 },
     { "ad": "Ece", "metin": "xorriso komutu rehberde olmasa aklıma gelmezdi.", "ts": "2026-12-06T19:20:00", "faydali": 0 },
     { "ad": "Kaan", "metin": "İki satır görünüyorsa imaj sağlam demek, doğru mu anladım?", "ts": "2026-12-07T10:40:00", "faydali": 1 },
-    { "ad": "Yaren", "metin": "İndirdiğim dosya 6.731.569.152 bayttı, tam uyuştu.", "ts": "2026-12-07T16:15:00", "faydali": 0 },
+    { "ad": "Yaren", "metin": "İndirdiğim dosya 6.738.149.376 bayttı, tam uyuştu.", "ts": "2026-12-07T16:15:00", "faydali": 0 },
     { "ad": "Emre", "metin": "Doğrulama adımını atlayan çok oluyor, bu sayfa iyi olmuş.", "ts": "2026-12-08T09:30:00", "faydali": 1 },
     { "ad": "mavi_kutu", "metin": "Kısa ama yeterli, teşekkürler.", "ts": "2026-12-08T11:45:00", "faydali": 0 }
+  ],
+  "yenilikler-2-1": [
+    { "ad": "Deniz", "metin": "doruk-durum ve doruk-saglik ikilisini kurdum, tek ekranda ne olduğunu görmek çok rahat.", "ts": "2026-12-16T09:10:00", "faydali": 2 },
+    { "ad": "Selin", "metin": "Arama kutusuna / ile atlayınca sonuç sayısının sesli okunması güzel bir ayrıntı olmuş.", "ts": "2026-12-16T10:25:00", "faydali": 1 },
+    { "ad": "Umut", "metin": "I1–I16 listesi uzun ama hepsi tek sayfada anlaşılır özetlenmiş, emeğinize sağlık.", "ts": "2026-12-16T11:40:00", "faydali": 3 }
+  ],
+  "indirme-2-1": [
+    { "ad": "Kaan", "metin": "Dört parçayı aynı klasöre indirip betiği çalıştırdım, eksik parça uyarısı netti ve doğrulama geçti.", "ts": "2026-12-16T09:35:00", "faydali": 2 },
+    { "ad": "Ece", "metin": "Bayt sayısını 6738149376 olarak görünce dosyanın tam indiğini hemen anladım.", "ts": "2026-12-16T10:50:00", "faydali": 1 },
+    { "ad": "mektup", "metin": "SHA256SUMS dosyası ve birleştirme betiği aynı yerde olunca kopyala-yapıştır derdi kalmadı.", "ts": "2026-12-16T12:05:00", "faydali": 0 }
+  ],
+  "kotu-ozellikler": [
+    { "ad": "Zeynep", "metin": "İpucu balonu 25 saniyede bir gelince güldüm, altbilgideki Sıkıcı mod düğmesine basınca hemen sustu.", "ts": "2026-12-16T09:45:00", "faydali": 2 },
+    { "ad": "Onur", "metin": "Üçlü onay kapısını Esc ile kapattım, odak indirme düğmesine geri döndü. Şaka olduğu belgelenmiş.", "ts": "2026-12-16T11:05:00", "faydali": 1 },
+    { "ad": "Gizem", "metin": "Komutlarda şiir afişi çıkıyor ama boru hattına karışmıyor; kapatma komutu da tek satır.", "ts": "2026-12-16T12:20:00", "faydali": 2 }
   ]
 };
+</script>
+
+<script>
+/* Doruk OS 2.1 — wiki 2.1 kayıtları (updates.json'da yoksa yedek olarak yüklenir) */
+window.DORUK_V21_KAYITLAR = [
+  {
+    "id": "yenilikler-2-1",
+    "tarih": "2026-12-16",
+    "baslik": "Doruk OS 2.1 — Yenilikler özeti (I1–I16)",
+    "ozet": "16 iyi özelliğin özeti: mağaza sağlık testi, doruk-durum/saglik/yedek, güncelleme kontrolü, tanılama, güvenli USB yazıcı, tema doğrulama, firstboot, 3 adımlı indirme merkezi, doğrulama sihirbazı, wiki araması, erişilebilirlik ve 5 yeni ekran görüntüsü.",
+    "etiketler": ["2.1", "sürüm", "yenilikler"],
+    "icerik_html": "<p class=\"lead\">2.1, 2.0 üzerine gelen <strong>16 iyi özellik</strong> ve 6 kasıtlı şakalı özelliği tek sürümde toplar. Taban değişmedi: Ubuntu 24.04.4 LTS, stok GNOME/Yaru.</p><h3>İyi özellikler (I1–I16)</h3><ul><li><strong>I1 — doruk-magaza-test:</strong> Mağaza sağlık testi; <code>--quick/--full/--app/--json/--log</code>, gerçek Flatpak/Snap kurulum kanıtı, çıkış kodları 0/1/2.</li><li><strong>I2 — Mağaza Sağlık sekmesi/rozeti:</strong> GTK4 arayüzde durum görünümü ve test başlatma.</li><li><strong>I3 — doruk-durum:</strong> Tek ekran sistem durumu; <code>--json</code>; <code>kontrol</code> sorun varsa çıkış ≠0.</li><li><strong>I4 — doruk-saglik:</strong> Disk, bellek, servis, mağaza ve ağ sağlık özeti + uyarılar.</li><li><strong>I5 — doruk-yedek:</strong> Kullanıcı ayar/dotfile yedeği (tar); <code>--dry-run</code>, <code>--list</code>, geri yükleme; veri silmez.</li><li><strong>I6 — doruk-guncelleme --kontrol:</strong> apt/snap/flatpak özeti; salt-okunur, <code>--json</code>.</li><li><strong>I7 — doruk-tanilama:</strong> Şifre/token gibi alanları gizleyen redaksiyonlu destek tanı paketi.</li><li><strong>I8 — doruk-usb-yaz:</strong> ISO sha256 doğrular, hedef seçtirir, <code>--dry-run</code> ve <code>EVET</code> onayı ister, <code>dd</code> + sync; sistem diskini reddeder.</li><li><strong>I9 — doruk-tema-dogrula:</strong> 102 temalık katalogda dosya/ID tutarlılık kontrolü.</li><li><strong>I10 — Firstboot iyileştirmesi:</strong> Geri/Atla, adım göstergesi, <code>Esc</code>, klavye odağı, TR saat dilimleri.</li><li><strong>I11 — 3 adımlı indirme merkezi:</strong> <a href=\"indir.html\">indir.html</a>: parçalı indirme, birleştirme betikleri, boyut/sha256, platform komutları. Ayrıntı: <a href=\"#/kayit/indirme-2-1\">2.1 indirme kaydı</a>.</li><li><strong>I12 — Doğrulama sihirbazı:</strong> Linux/macOS/Windows komutları, kopyala düğmesi, beklenen çıktı; tek kaynak <code>web/data/download.json</code>.</li><li><strong>I13 — Gerçek indirme sayacı:</strong> GitHub Releases API <code>download_count</code> (önbellek + yedek); mevcut <code>10.000+</code> korunur.</li><li><strong>I14 — Wiki 2.1 + arama:</strong> Yeni kayıtlar, kötü özellik belgeleri, <code>/</code> ile aramaya odak, <code>aria-live=\"polite\"</code> sonuç sayısı, hash tabanlı deep-link.</li><li><strong>I15 — Mobil/erişilebilirlik:</strong> 360–430 px taşmasız, klavye ile sekmeler, <code>prefers-reduced-motion</code>, görünür odak, 44 px hedefler.</li><li><strong>I16 — 5 gerçek ekran görüntüsü:</strong> <code>01-boot, 02-gdm, 03-firstboot, 06-terminal, 07-doruk-info</code> (1280×800), galeri 7 kart.</li></ul><h3>Kasıtlı kötü özellikler</h3><p>6 şakalı özellik varsayılan açıktır, zararsızdır ve tek adımda kapatılır. Davranışlar, kapatma komutları ve zararsızlık sözleşmesi <a href=\"#/kayit/kotu-ozellikler\">Kötü özellikler</a> kaydında; teknik belge <code>docs/eglence-ozellikleri.md</code>.</p><h3>Doğrulama ve belge</h3><p>Sürüm notu <code>docs/SURUM-2.1.md</code>, test kanıtları <code>docs/TEST-RESULTS-2.1.md</code>. 2.1 imajı yayınlandı: <strong>6.738.149.376 bayt</strong> (6,27 GiB / 6,74 GB), sha256 <code>0b93181c69f77b6a07c7671fc48b927a5cec5c8cf41755b719f04aaaefe7123d</code>. Güncel parça özetleri ve bağlantılar <code>web/data/download.json</code> içinde, adım adım akış <a href=\"indir.html\">indir.html</a> sayfasındadır.</p>"
+  },
+  {
+    "id": "indirme-2-1",
+    "tarih": "2026-12-16",
+    "baslik": "Doruk OS 2.1 indirme — 4 parça, doğrulama ve birleştirme",
+    "ozet": "2.1 imajı 6,74 GB; GitHub Releases v2.1 altında 4 parça (part-01..04), SHA256SUMS.txt ve birlestir.sh/ps1 ile gelir. İndir, parçaları doğrula, birleştir, USB'ye yaz.",
+    "etiketler": ["2.1", "indirme", "doğrulama", "rehber"],
+    "icerik_html": "<p class=\"lead\">Doruk OS 2.1 imajı 6.738.149.376 bayt (6,74 GB); GitHub Releases <code>v2.1</code> altında <strong>4 parça</strong> hâlinde yayınlanır. Her parça 1700 MiB sınırının altındadır. Ayrıntılı ekran, kopyala-çalıştır komutları ve platform sekmeleri <a href=\"indir.html\">indir.html</a> adresinde.</p><h3>1. İndir</h3><ul><li>Parçalar: <code>doruk-os-2.1-amd64.iso.part-01</code> … <code>part-04</code> (4 dosya, aynı klasöre).</li><li>Release eşlik dosyaları: <code>SHA256SUMS.txt</code>, <code>birlestir.sh</code>, <code>birlestir.ps1</code>, <code>release.json</code>.</li><li>Tek doğruluk kaynağı: <code>web/data/download.json</code>; güncel sürüm, bayt boyutu, parça adları ve özetler oradan okunur.</li></ul><h3>2. Doğrula</h3><p>Önce eşlik dosyalarını ve parçaları aynı klasöre indirin. Linux/macOS'ta parça bütünlüğünü tek komutla birleştirip doğrulayın:</p><pre><code>bash birlestir.sh</code></pre><p>Windows PowerShell:</p><pre><code>powershell -ExecutionPolicy Bypass -File birlestir.ps1</code></pre><p>Betik önce her parçayı <code>SHA256SUMS.txt</code> ile karşılaştırır, sonra birleştirir ve nihai ISO'nun sha256 değerini doğrular. Eksik veya bozuk parçada net hata verip hangi dosyanın yeniden indirilmesi gerektiğini söyler.</p><h3>3. USB'ye yaz</h3><p>Birleşen <code>doruk-os-2.1-amd64.iso</code> dosyasını Ventoy ile kopyalayın ya da <code>doruk-usb-yaz</code> / <code>dd</code> kullanın. Kurulum rehberi: <a href=\"#/kayit/kurulum\">USB'den diske</a>.</p><h3>2.0 imajı doğrulama değerleri (düzeltilmiş)</h3><table><thead><tr><th>Alan</th><th>Değer</th></tr></thead><tbody><tr><td>Dosya</td><td><code>doruk-os-2.0-amd64.iso</code></td></tr><tr><td>Boyut</td><td>6.738.149.376 bayt (6,27 GiB / 6,74 GB)</td></tr><tr><td>sha256</td><td><code>54bd226ebf9be34a8bb78bdf4668eaefccfa71c586eb51a6da7c8d1bb39701b4</code></td></tr></tbody></table><pre><code>stat -c '%s' doruk-os-2.0-amd64.iso\n# beklenen: 6738149376\nsha256sum doruk-os-2.0-amd64.iso\n# beklenen: 54bd226ebf9be34a8bb78bdf4668eaefccfa71c586eb51a6da7c8d1bb39701b4</code></pre><p><h3>2.1 imajı doğrulama değerleri (güncel)</h3><table><thead><tr><th>Alan</th><th>Değer</th></tr></thead><tbody><tr><td>Dosya</td><td><code>doruk-os-2.1-amd64.iso</code></td></tr><tr><td>Boyut</td><td>6.738.149.376 bayt (6,27 GiB / 6,74 GB)</td></tr><tr><td>sha256</td><td><code>0b93181c69f77b6a07c7671fc48b927a5cec5c8cf41755b719f04aaaefe7123d</code></td></tr><tr><td>Parçalar</td><td><code>doruk-os-2.1-amd64.iso.part-01</code> … <code>part-04</code> · her biri 1.684.537.344 bayt</td></tr><tr><td>Yayın</td><td>GitHub Releases <code>v2.1</code></td></tr></tbody></table><pre><code>stat -c '%s' doruk-os-2.1-amd64.iso\n# beklenen: 6738149376\nsha256sum doruk-os-2.1-amd64.iso\n# beklenen: 0b93181c69f77b6a07c7671fc48b927a5cec5c8cf41755b719f04aaaefe7123d</code></pre><p>Aşağıdaki 2.0 tablosu geçmiş sürüm içindir. 2.1 parça ve ISO özetleri <code>web/data/download.json</code> ve <code>download/SHA256SUMS.txt</code> dosyalarındadır.</p></p>"
+  },
+  {
+    "id": "kotu-ozellikler",
+    "tarih": "2026-12-16",
+    "baslik": "Kötü özellikler — 6 kasıtlı şaka, kapatma yolları ve zararsızlık",
+    "ozet": "3'ü web, 3'ü işletim sisteminde olmak üzere 6 şakalı özellik: israrlı ipucu balonu, üçlü onay kapısı, rastgele galeri, kabuk şiiri, hazırlanıyor selamı ve kurulum tebriği. Tek komutla kapanır.",
+    "etiketler": ["2.1", "şaka", "kötü özellik", "kapatma", "rehber"],
+    "icerik_html": "<p class=\"lead\">Doruk OS 2.1'de <strong>6 kasıtlı kötü (şakalı) özellik</strong> vardır: 3'ü web sitesinde, 3'ü işletim sisteminde. Hepsi varsayılan açıktır, zararsızdır, kullanıcıyı rahatsız etmek için bilerek konmuştur ve tek adımda kapatılabilir. Teknik belge: <code>docs/eglence-ozellikleri.md</code>; sürüm özeti: <a href=\"#/kayit/yenilikler-2-1\">2.1 yenilikleri</a>.</p><h3>Nasıl kapatılır? (en üstte)</h3><ul><li><strong>İşletim sistemi (OS):</strong> <code>doruk-eglence kapat</code> · açmak için <code>doruk-eglence ac</code> · durum için <code>doruk-eglence durum</code>. Ayar dosyası: <code>/etc/doruk/eglence.conf</code> (<code>shell_siir=0</code>, <code>selam_beklet=0</code>, <code>kutlama_bildirimi=0</code>).</li><li><strong>Web sitesi:</strong> URL'ye <code>?eglence=0</code> ekleyin, <code>localStorage.dorukEglence = '0'</code> yapın veya altbilgideki <strong>Sıkıcı mod</strong> düğmesine (<code>[data-eglence-toggle]</code>) basın. Kapalıyken tüm web şakaları susar.</li></ul><h3>Web'deki 3 kötü özellik</h3><ol><li><strong>K1 — Israrlı ipucu balonu:</strong> Her 25 saniyede sağ altta 5 saniyelik “ISO hazır! 6,74 GB, 4 parça 😉” balonu belirir; kapatma (×) yoktur, Sıkıcı mod susar. <code>aria-live=\"polite\"</code>, <code>prefers-reduced-motion</code> saygılı, odak çalmaz.</li><li><strong>K2 — Üçlü “Emin misin?” kapısı:</strong> İndirme tıklamasında sırayla 3 onay modalı açılır; <code>Esc</code> kapatır ve odağı tetikleyiciye döndürür. <code>?eglence=0</code> kapıyı tamamen atlar; onaydan sonra gerçek indirme adresine gidilir.</li><li><strong>K3 — Rastgele galeri karışımı:</strong> Galeri her yenilemede rastgele sıralanır; kart/lightbox eşleşmesi korunur. Sıkıcı modda sabit 01→07 sırası.</li></ol><h3>İşletim sistemindeki 3 kötü özellik</h3><ol start=\"4\"><li><strong>K4 — Her kabukta şiir:</strong> İnteraktif TTY bash'te ASCII afiş + Anadolu atasözü basar; boru hattı, <code>bash -c</code>, <code>--json</code> ve non-interactive çıktılar asla kirlenmez.</li><li><strong>K5 — “Doruk hazırlanıyor…” selamı:</strong> İlk açılış öncesi 5 saniyelik, Enter/Esc ile atlanabilir perde; kapatılınca süre 0 saniyedir.</li><li><strong>K6 — Kurulum tebriği:</strong> Mağazada başarılı her kurulumdan sonra 30 saniye cooldown'lı masaüstü bildirimi; kurulumun çıkış kodunu ve akışını etkilemez, başarısızlıkta çıkmaz.</li></ol><h3>Zararsızlık sözleşmesi</h3><ul><li>Hiçbir veri, komut veya indirme engellenmez; hiçbir şey silinmez, ağ isteği/telemetri yoktur, ayrıcalık istemez.</li><li>Non-interactive ve stdout çıktıları (<code>--json</code>, boru hattı, <code>scp</code>) asla kirlenmez.</li><li><code>prefers-reduced-motion</code> desteklenir; ekran okuyucu duyuruları ve odak yönetimi korunur.</li><li>Kapatınca sıfır iz kalır: OS'da <code>doruk-eglence kapat</code> sonrası ilgili davranış tamamen susar, web'de Sıkıcı mod sonrası balon/kapı/karışım çalışmaz.</li></ul>"
+  }
+];
 </script>
 
 <div id="giscusConfig"
@@ -290,5 +344,6 @@ window.DORUK_YORUMLAR = {
 <script src="assets/js/main.js"></script>
 <script src="assets/js/comment-filter.js"></script>
 <script src="assets/js/wiki.js"></script>
+<script src="assets/js/eglence.js" defer></script>
 </body>
 </html>
