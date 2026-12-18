@@ -378,8 +378,8 @@ def test_updates_wiki_data(t):
 
     comments, v21 = parse_wiki_embedded()
     v21_ids = [x.get("id") for x in v21]
-    t.check(set(["yenilikler-2-1", "indirme-2-1", "kotu-ozellikler"]).issubset(set(v21_ids)),
-            "wiki.html gömülü 2.1 kayıtları (yenilikler/indirme/kotu-ozellikler)", repr(v21_ids))
+    t.check(set(["yenilikler-2-1", "indirme-2-1", "deneyim-ozellikleri"]).issubset(set(v21_ids)),
+            "wiki.html gömülü 2.1 kayıtları (yenilikler/indirme/deneyim-ozellikleri)", repr(v21_ids))
     all_ids = set(ids) | set(v21_ids)
     for item in v21:
         for k in ["id", "tarih", "baslik", "ozet", "etiketler", "icerik_html"]:
@@ -391,10 +391,10 @@ def test_updates_wiki_data(t):
     ind = next((x for x in v21 if x.get("id") == "indirme-2-1"), {})
     for token in ["part-01", "part-04", "v2.1", "SHA256SUMS.txt", "birlestir.sh"]:
         t.check(token in ind.get("icerik_html", ""), "indirme-2-1 içeriği token içeriyor: " + token)
-    kotu = next((x for x in v21 if x.get("id") == "kotu-ozellikler"), {})
+    kotu = next((x for x in v21 if x.get("id") == "deneyim-ozellikleri"), {})
     k_html = kotu.get("icerik_html", "")
-    for token in ["K1", "K2", "K3", "K4", "K5", "K6", "?eglence=0", "Sıkıcı mod", "doruk-eglence kapat"]:
-        t.check(token in k_html, "kotu-ozellikler içeriği token içeriyor: " + token)
+    for token in ["K1", "K2", "K3", "K4", "K5", "K6", "?eglence=0", "Sade mod", "doruk-eglence kapat"]:
+        t.check(token in k_html, "deneyim-ozellikleri içeriği token içeriyor: " + token)
 
     # Yorumlar
     t.check(isinstance(comments, dict) and len(comments) > 0, "DORUK_YORUMLAR nesnesi var")
@@ -415,7 +415,7 @@ def test_updates_wiki_data(t):
     t.check(not bad, "yorum alanları (ad/metin/ts/faydali) geçerli", "; ".join(bad[:8]))
 
     # 2.1 kayıtları için yorumlar
-    for cid in ["yenilikler-2-1", "indirme-2-1", "kotu-ozellikler"]:
+    for cid in ["yenilikler-2-1", "indirme-2-1", "deneyim-ozellikleri"]:
         t.check(isinstance(comments.get(cid), list) and len(comments[cid]) >= 1,
                 f"2.1 kaydı yorumları var: {cid} ({len(comments.get(cid, []))})")
 

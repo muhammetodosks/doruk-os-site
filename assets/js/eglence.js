@@ -1,5 +1,5 @@
 /* ============================================================
-   Doruk OS 2.1 — K1 Israrlı İpucu Balonu + Sıkıcı mod istemcisi
+   Doruk OS 2.1 — K1 Israrlı İpucu Balonu + Sade mod istemcisi
    Sahiplik: D14 dev-web-eglence
    - Varsayılan AÇIK. Kapatma: URL'de ?eglence=0 veya
      localStorage.dorukEglence === "0".
@@ -105,9 +105,9 @@
 
   function etiketGuncelle(dugme) {
     if (!dugme || typeof dugme.setAttribute !== 'function') return;
-    /* Sıkıcı mod açık = eğlence kapalı */
+    /* Sade mod açık = etkileşim kapalı */
     dugme.setAttribute('aria-pressed', aktifMi ? 'false' : 'true');
-    dugme.textContent = 'Sıkıcı mod: ' + (aktifMi ? 'kapalı' : 'açık');
+    dugme.textContent = 'Sade mod: ' + (aktifMi ? 'kapalı' : 'açık');
   }
 
   function dugmeBagla(dugme) {
@@ -154,7 +154,7 @@
     }
     dugmeleriGuncelle();
     if (duyurulsun) {
-      duyur('Sıkıcı mod ' + (aktifMi ? 'kapalı' : 'açık'));
+      duyur('Sade mod ' + (aktifMi ? 'kapalı' : 'açık'));
     }
   }
 
@@ -287,7 +287,7 @@
       sikiciMod: !aktifMi,
       mod: aktifMi ? 'eglence' : 'sikici',
       balonGorunur: !!(balonEl && balonEl.parentNode),
-      metin: 'Sıkıcı mod: ' + (aktifMi ? 'kapalı' : 'açık')
+      metin: 'Sade mod: ' + (aktifMi ? 'kapalı' : 'açık')
     };
   }
 

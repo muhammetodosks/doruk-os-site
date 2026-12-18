@@ -129,9 +129,9 @@ Sayaç yönetimi (seed/sıfırlama) için yönetici anahtarı repoda tutulmaz; l
 | sürüm-dogrulama | 7 |
 | yenilikler-2-1 (2.1) | 3 |
 | indirme-2-1 (2.1) | 3 |
-| kotu-ozellikler (2.1) | 3 |
+| deneyim-ozellikleri (2.1) | 3 |
 
-En yeni kayıtlar 2.1'dir (`yenilikler-2-1`, `indirme-2-1`, `kotu-ozellikler`).
+En yeni kayıtlar 2.1'dir (`yenilikler-2-1`, `indirme-2-1`, `deneyim-ozellikleri`).
 
 Yorumlar farklı isim/takma ad, uzunluk ve tonlarda (kısa tepki, deneyim, soru, teşekkür,
 hafif eleştiri) ve 1–3 “faydalı” oyuyla gelir. Her kayıt kendi anahtarını kullanır:

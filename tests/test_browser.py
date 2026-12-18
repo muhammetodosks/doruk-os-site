@@ -5,10 +5,10 @@
 Kapsam:
   * indir.html: 3 adım, JSON'dan üretim, kopyala, K2 3'lü modal+odak+Esc,
     ?eglence=0 / localStorage bypass, GitHub API canlı+önbellek+fallback
-  * eglence balonu: 25 sn aralık / 5 sn görünme, Sıkıcı mod, ?eglence=0,
+  * eglence balonu: 25 sn aralık / 5 sn görünme, Sade mod, ?eglence=0,
     reduced-motion, odak çalma yok, kapatma düğmesi yok
   * K3 galeri: gerçek dosyalar, 7 kart (simüle), rastgele sıra + kart/lightbox eşleşmesi,
-    Sıkıcı modda 01→07 sabit sıra
+    Sade modda 01→07 sabit sıra
   * wiki: 2.1 kayıtları, 75 yorum, etiket filtresi, `/` arama, deep-link,
     yorum formu doğrulama/filtre/XSS/kalıcılık
   * a11y: h1, img alt, form label, aria referansları, yapı, 360/390/430 px yatay taşma yok
@@ -525,7 +525,7 @@ def test_indir_k2(browser, t):
     t.eq(page.evaluate("document.documentElement.getAttribute('data-eglence')"), "0",
          "K2 bypass: ?eglence=0 html[data-eglence=0]")
     t.eq(page.locator("[data-eglence-toggle]").get_attribute("aria-pressed"), "true",
-         "K2 bypass: ?eglence=0 Sıkıcı mod düğmesi açık")
+         "K2 bypass: ?eglence=0 Sade mod düğmesi açık")
     with page.expect_navigation():
         page.locator(f'#partsBody a[data-part="{part1_name}"]').click()
     t.eq(page.url, part1_url, "K2 bypass: ?eglence=0 modalı atlayıp doğrudan indirmeye gitti")
@@ -548,19 +548,19 @@ def test_indir_k2(browser, t):
     t.eq(page.url, part1_url, "K2 bypass: localStorage=0 modalı atlayıp indirmeye gitti")
     ctx.close()
 
-    # 4) Sıkıcı mod düğmesi bypass + kalıcılık
+    # 4) Sade mod düğmesi bypass + kalıcılık
     ctx = new_context(browser)
     page = ctx.new_page()
     page.goto(BASE + "indir.html")
     wait_parts(page, 4)
     toggle = page.locator("[data-eglence-toggle]")
     toggle.click()
-    t.eq(toggle.get_attribute("aria-pressed"), "true", "Sıkıcı mod: düğme aria-pressed=true")
-    t.check("açık" in toggle.inner_text(), "Sıkıcı mod: düğme metni açık", toggle.inner_text())
-    t.eq(page.evaluate("localStorage.getItem('dorukEglence')"), "0", "Sıkıcı mod: localStorage=0")
+    t.eq(toggle.get_attribute("aria-pressed"), "true", "Sade mod: düğme aria-pressed=true")
+    t.check("açık" in toggle.inner_text(), "Sade mod: düğme metni açık", toggle.inner_text())
+    t.eq(page.evaluate("localStorage.getItem('dorukEglence')"), "0", "Sade mod: localStorage=0")
     with page.expect_navigation():
         page.locator(f'#partsBody a[data-part="{part1_name}"]').click()
-    t.eq(page.url, part1_url, "Sıkıcı mod: K2 kapısı atlandı, indirme çalışıyor")
+    t.eq(page.url, part1_url, "Sade mod: K2 kapısı atlandı, indirme çalışıyor")
     ctx.close()
 
 
@@ -605,15 +605,15 @@ def test_eglence_balloon(browser, t):
     page.clock.run_for(5000)
     t.eq(page.locator("#doruk-eglence-balon").count(), 0, "K1: ikinci balon 5 sn sonra kalktı")
 
-    # Sıkıcı mod: düğme ile kapat → 30 sn boyunca balon yok, kalıcı
+    # Sade mod: düğme ile kapat → 30 sn boyunca balon yok, kalıcı
     page.locator("[data-eglence-toggle]").click()
     t.eq(page.evaluate("document.documentElement.getAttribute('data-eglence')"), "0",
-         "K1: Sıkıcı mod html[data-eglence=0]")
-    t.eq(page.evaluate("localStorage.getItem('dorukEglence')"), "0", "K1: Sıkıcı mod localStorage=0")
+         "K1: Sade mod html[data-eglence=0]")
+    t.eq(page.evaluate("localStorage.getItem('dorukEglence')"), "0", "K1: Sade mod localStorage=0")
     st = page.evaluate("window.DorukEglence.durum()")
-    t.check(st.get("aktif") is False and st.get("sikiciMod") is True, "K1: durum() Sıkıcı mod", repr(st))
+    t.check(st.get("aktif") is False and st.get("sikiciMod") is True, "K1: durum() Sade mod", repr(st))
     page.clock.run_for(30000)
-    t.eq(page.locator("#doruk-eglence-balon").count(), 0, "K1: Sıkıcı modda 30 sn boyunca balon yok")
+    t.eq(page.locator("#doruk-eglence-balon").count(), 0, "K1: Sade modda 30 sn boyunca balon yok")
     t.check(not errs, "K1: pageerror yok", "; ".join(errs[:3]))
     ctx.close()
 
@@ -694,7 +694,7 @@ def install_png_routes(page):
 
 
 def test_gallery_simulated(browser, t):
-    # 1) Sıkıcı mod: 01→07 sabit + lightbox eşleşmesi + klavye
+    # 1) Sade mod: 01→07 sabit + lightbox eşleşmesi + klavye
     ctx = new_context(browser)
     page = ctx.new_page()
     errs = track_errors(page)
@@ -706,7 +706,7 @@ def test_gallery_simulated(browser, t):
         tag: e.tagName, label: e.getAttribute('aria-label'),
         imgSrc: e.querySelector('img')?.getAttribute('src'),
         imgAlt: e.querySelector('img')?.getAttribute('alt')}))""")
-    t.eq([c["file"] for c in cards], [s[0] for s in SHOTS], "K3 simüle: Sıkıcı modda sıra 01→07")
+    t.eq([c["file"] for c in cards], [s[0] for s in SHOTS], "K3 simüle: Sade modda sıra 01→07")
     bad = []
     for c in cards:
         title, desc = SHOT_MAP[c["file"]]
@@ -733,7 +733,7 @@ def test_gallery_simulated(browser, t):
     t.check(not errs, "K3 simüle sabit: pageerror yok", "; ".join(errs[:3]))
     ctx.close()
 
-    # 2) Eğlence aktif: Math.random=0 → karışık sıra, kart/lightbox eşleşmesi bozulmaz
+    # 2) Etkileşim aktif: Math.random=0 → karışık sıra, kart/lightbox eşleşmesi bozulmaz
     ctx = new_context(browser)
     page = ctx.new_page()
     page.add_init_script("Math.random = function () { return 0; };")
@@ -808,7 +808,7 @@ def test_wiki_entries_comments(browser, t):
     page.wait_for_function("n => document.querySelectorAll('#entries .entry').length === n", arg=len(expected_ids))
     ids = page.eval_on_selector_all("#entries .entry", "els => els.map(e => e.dataset.id)")
     t.eq(ids, expected_ids, "wiki: tüm kayıtlar (2.1 gömülü + updates.json) render edildi")
-    for wid in ["2-1", "yenilikler-2-1", "indirme-2-1", "kotu-ozellikler", "kurulum", "sss"]:
+    for wid in ["2-1", "yenilikler-2-1", "indirme-2-1", "deneyim-ozellikleri", "kurulum", "sss"]:
         t.check(wid in ids, f"wiki: kayıt mevcut: {wid}")
     t.check(page.locator("#wikiCount").inner_text().startswith(str(len(expected_ids))),
             "wiki: sayaç toplam kayıt", page.locator("#wikiCount").inner_text())
@@ -848,9 +848,9 @@ def test_wiki_entries_comments(browser, t):
     ind = entry_content("indirme-2-1")
     for tok in ["part-01", "part-04", "v2.1", "SHA256SUMS.txt", "birlestir.sh"]:
         t.check(tok in ind, f"wiki: indirme-2-1 içeriği {tok}")
-    kotu = entry_content("kotu-ozellikler")
-    for tok in ["K1", "K2", "K3", "K4", "K5", "K6", "?eglence=0", "Sıkıcı mod"]:
-        t.check(tok in kotu, f"wiki: kotu-ozellikler içeriği {tok}")
+    kotu = entry_content("deneyim-ozellikleri")
+    for tok in ["K1", "K2", "K3", "K4", "K5", "K6", "?eglence=0", "Sade mod"]:
+        t.check(tok in kotu, f"wiki: deneyim-ozellikleri içeriği {tok}")
 
     # Eski yanlış değerler görünmemeli
     body = page.locator("body").inner_text()
@@ -948,14 +948,14 @@ def test_wiki_filter_search_deeplink(browser, t):
     t.eq(page.evaluate("location.hash"), "#/kayit/kurulum", "wiki deep-link: hash korunuyor")
 
     # hashchange ile başka kayda geçiş
-    page.evaluate("location.hash = '#/kayit/kotu-ozellikler'")
-    page.wait_for_function("() => document.querySelector('#kayit-kotu-ozellikler.is-open') !== null")
-    t.check(page.locator("#kayit-kotu-ozellikler").get_attribute("class").find("is-open") >= 0,
-            "wiki deep-link: hashchange → kotu-ozellikler açıldı")
+    page.evaluate("location.hash = '#/kayit/deneyim-ozellikleri'")
+    page.wait_for_function("() => document.querySelector('#kayit-deneyim-ozellikleri.is-open') !== null")
+    t.check(page.locator("#kayit-deneyim-ozellikleri").get_attribute("class").find("is-open") >= 0,
+            "wiki deep-link: hashchange → deneyim-ozellikleri açıldı")
     t.check("is-open" not in (page.locator("#kayit-kurulum").get_attribute("class") or ""),
             "wiki deep-link: önceki kayıt kapandı")
-    t.check("?eglence=0" in page.locator("#kayit-kotu-ozellikler .prose").inner_text(),
-            "wiki deep-link: kotu-ozellikler içeriği görünür")
+    t.check("?eglence=0" in page.locator("#kayit-deneyim-ozellikleri .prose").inner_text(),
+            "wiki deep-link: deneyim-ozellikleri içeriği görünür")
 
     # 2.1 yenilikler deep-link
     page.goto(BASE + "wiki.html#/kayit/yenilikler-2-1")
@@ -1342,7 +1342,7 @@ GROUPS = [
     ("indir.html JSON'dan üretim kanıtı (sahte manifest)", test_indir_json_driven),
     ("indir.html GitHub API cache/fallback", test_indir_api_cache_fallback),
     ("indir.html K2 3'lü modal + odak + Esc + bypass", test_indir_k2),
-    ("K1 eglence balonu 25s/5s + Sıkıcı mod", test_eglence_balloon),
+    ("K1 eglence balonu 25s/5s + Sade mod", test_eglence_balloon),
     ("K3 galeri gerçek dosyalar", test_gallery_real),
     ("K3 galeri 7 kart + karışım + lightbox", test_gallery_simulated),
     ("wiki 2.1 kayıtları + 75 yorum", test_wiki_entries_comments),

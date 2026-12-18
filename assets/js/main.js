@@ -429,7 +429,7 @@
       .catch(function () { window.clearTimeout(timer); return imageProbe(src); });
   }
 
-  /* K3 — eğlence açıkken galeri her yüklemede karışır; Sıkıcı modda 01→07 sabit. */
+  /* K3 — etkileşim açıkken galeri her yüklemede karışır; Sade modda 01→07 sabit. */
   function isEglenceActive() {
     try {
       if (window.localStorage && window.localStorage.getItem('dorukEglence') === '0') return false;

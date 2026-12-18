@@ -46,12 +46,12 @@
   100% { transform: translateY(0) rotate(0deg); opacity: 1; }
 }
 
-/* Sıkıcı mod açıkken (eglence kapalı) balon görünmesin. */
+/* Sade mod açıkken (eglence kapalı) balon görünmesin. */
 html[data-eglence="0"] .doruk-eglence-balon {
   display: none !important;
 }
 
-/* Sıkıcı mod duyurusu için görsel olarak gizli, ekran okuyucuya açık canlı bölge. */
+/* Sade mod duyurusu için görsel olarak gizli, ekran okuyucuya açık canlı bölge. */
 .doruk-eglence-duyuru {
   position: absolute !important;
   width: 1px !important;
